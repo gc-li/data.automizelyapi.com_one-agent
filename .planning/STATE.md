@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-stopped_at: "Completed 02-packages-core Plan 05 — Gap closure: dataflow.py schema + requests dependency, Phase 2 score 12/12"
-last_updated: "2026-03-26T09:15:04.585Z"
+status: Executing Phase 03
+stopped_at: Completed 03-packages-agent-framework-adk Plan 01 — agent_framework foundation layer
+last_updated: "2026-03-26T10:09:00.000Z"
 progress:
   total_phases: 7
   completed_phases: 2
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 11
+  completed_plans: 9
 ---
 
 # Project State: One Agent
@@ -19,19 +19,19 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** 各业务域 Sub Agent 能独立迭代，同时共享同一套基础设施，使平台可无限扩展且易于调试。
-**Current focus:** Phase 02 — packages-core
+**Current focus:** Phase 03 — packages-agent-framework-adk
 
 ## Current Status
 
 **Phase:** 3
-**Last Action:** Completed 02-packages-core Plan 05 — Gap closure: dataflow.py schema + requests dependency, Phase 2 score 12/12
-**Next Action:** Begin Phase 03 (packages/agent-framework)
-**Last session:** 2026-03-26T09:20:00.000Z
-**Stopped at:** Completed 02-packages-core Plan 05 — Gap closure: dataflow.py schema + requests dependency, Phase 2 score 12/12
+**Last Action:** Completed 03-packages-agent-framework-adk Plan 01 — agent_framework foundation (configs, models, plugins, handlers)
+**Next Action:** Phase 03 Plan 02 (session service, feedback service)
+**Last session:** 2026-03-26T10:09:00.000Z
+**Stopped at:** Completed 03-packages-agent-framework-adk Plan 01 — agent_framework foundation layer
 
 ## Active Phase
 
-Phase 02-packages-core — Plan 05 complete (5/5). Phase 02 COMPLETE (gap closure done, 12/12 must-haves).
+Phase 03-packages-agent-framework-adk — Plan 01 complete (1/3).
 
 ## Phase History
 
@@ -45,6 +45,7 @@ Phase 02-packages-core — Plan 05 complete (5/5). Phase 02 COMPLETE (gap closur
 | 02-packages-core Plan 03 | Complete | 2026-03-26 |
 | 02-packages-core Plan 04 | Complete | 2026-03-26 |
 | 02-packages-core Plan 05 | Complete | 2026-03-26 |
+| 03-packages-agent-framework-adk Plan 01 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -78,3 +79,7 @@ Phase 02-packages-core — Plan 05 complete (5/5). Phase 02 COMPLETE (gap closur
 | 2026-03-26 | Lazy import in config_center.py (D-19): ConfigLoader inside try/except for graceful degradation | config_center package (adk-lib-python) unavailable in local dev without network — must not fail at import time |
 | 2026-03-26 | ruff --fix on clients/: auto-fix I001/UP032 (import sort + f-strings) | Style-only, no logic change — consistent with project ruff toolchain |
 | 2026-03-26 | _make_serializable() replaces fastapi.encoders.jsonable_encoder in dataflow.py | Pydantic model_dump(mode=json) + stdlib json handles same cases; D-13 preserved |
+| 2026-03-26 | adk-session-client bundled inside adk-lib-python (Nexus) — no separate PyPI dep needed | Verified from adk_lib_python dist-info RECORD in old venv |
+| 2026-03-26 | newrelic added to agent_framework pyproject.toml (>=10.0,<11.0) | Services use @newrelic.agent.function_trace() decorator |
+| 2026-03-26 | LANGFUSE_BASE_URL uses DIFF_ENV_CONFIG.get('langfuse', {}).get('domain', '') | Safe empty string when local.yaml has no langfuse section |
+| 2026-03-26 | init_langfuse() returns None on failure (graceful degradation pattern for Phase 3) | Follows D-19 pattern from Phase 2 config_center.py |

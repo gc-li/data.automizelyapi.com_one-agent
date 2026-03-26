@@ -62,7 +62,7 @@ Plans:
   5. `load_agent_prompt("any_agent")` 调用不报错（Langfuse 不可用时回退本地文件）
 **Plans**: 3 plans
 Plans:
-- [ ] 03-01-PLAN.md — Framework configs, models, plugin, exception handler (foundation layer)
+- [x] 03-01-PLAN.md — Framework configs, models, plugin, exception handler (foundation layer)
 - [ ] 03-02-PLAN.md — Agent factory and generalized services (chat, session, feedback)
 - [ ] 03-03-PLAN.md — Router factory functions and package exports
 
@@ -119,7 +119,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Monorepo 脚手架与开发工具链 | 3/3 | Complete | 2026-03-26 |
 | 2. packages/core 共享基础设施 | 5/5 | Complete   | 2026-03-26 |
-| 3. packages/agent-framework ADK 框架层 | 0/3 | Planning complete | - |
+| 3. packages/agent-framework ADK 框架层 | 1/3 | In Progress|  |
 | 4. packages/tools-common 通用工具 | 0/TBD | Not started | - |
 | 5. apps/gateway 公共 HTTP 入口 | 0/TBD | Not started | - |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 0/TBD | Not started | - |
