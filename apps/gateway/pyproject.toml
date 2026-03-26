@@ -3,11 +3,11 @@ name = "one-agent-gateway"
 version = "0.1.0"
 description = "One Agent Gateway - public HTTP entry point"
 authors = ["Team Oolong <team-oolong@aftership.com>"]
-packages = [{ include = "gateway" }]
+packages = [{ include = "gateway", from = ".." }]
 
 [tool.poetry.dependencies]
 python = ">=3.11,<3.13"
-one-agent-framework = { path = "../../packages/agent-framework", develop = true }
+one-agent-framework = { path = "../../packages/agent_framework", develop = true }
 fastapi = ">=0.118,<1.0"
 uvicorn = ">=0.35,<1.0"
 gunicorn = ">=20.1,<22.0"

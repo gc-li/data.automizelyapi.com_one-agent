@@ -3,7 +3,7 @@ name = "one-agent-core"
 version = "0.1.0"
 description = "One Agent Core - shared infrastructure"
 authors = ["Team Oolong <team-oolong@aftership.com>"]
-packages = [{ include = "core" }]
+packages = [{ include = "core", from = ".." }]
 
 [tool.poetry.dependencies]
 python = ">=3.11,<3.13"

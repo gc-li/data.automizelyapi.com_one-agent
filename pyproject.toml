@@ -4,11 +4,11 @@ version = "0.1.0"
 description = "One Agent - Multi-Agent Platform for Automizely"
 authors = ["Team Oolong <team-oolong@aftership.com>"]
 packages = [
-    { include = "core", from = "packages/core" },
-    { include = "agent_framework", from = "packages/agent-framework" },
-    { include = "tools_common", from = "packages/tools-common" },
-    { include = "gateway", from = "apps/gateway" },
-    { include = "feed_copilot", from = "apps/feed-copilot" },
+    { include = "core", from = "packages" },
+    { include = "agent_framework", from = "packages" },
+    { include = "tools_common", from = "packages" },
+    { include = "gateway", from = "apps" },
+    { include = "feed_copilot", from = "apps" },
 ]
 
 [[tool.poetry.source]]
@@ -60,7 +60,7 @@ pre-commit = ">=4.0,<5.0"
 [tool.ruff]
 target-version = "py311"
 line-length = 120
-src = ["packages/core", "packages/agent-framework", "packages/tools-common", "apps/gateway", "apps/feed-copilot"]
+src = ["packages/core", "packages/agent_framework", "packages/tools_common", "apps/gateway", "apps/feed_copilot"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]

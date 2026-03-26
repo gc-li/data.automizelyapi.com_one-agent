@@ -3,7 +3,7 @@ name = "one-agent-tools-common"
 version = "0.1.0"
 description = "One Agent Tools Common - cross-agent reusable tools"
 authors = ["Team Oolong <team-oolong@aftership.com>"]
-packages = [{ include = "tools_common" }]
+packages = [{ include = "tools_common", from = ".." }]
 
 [tool.poetry.dependencies]
 python = ">=3.11,<3.13"
