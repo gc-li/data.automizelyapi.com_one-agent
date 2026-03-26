@@ -65,18 +65,18 @@
 
 ### Feed Copilot Sub Agent (apps/feed-copilot/)
 
-- [ ] **FC-01**: `agent.py` — ADK Agent 定义，使用 agent_factory 组装，注册所有 Feed 专属工具
-- [ ] **FC-02**: `router.py` — Feed Copilot 专属路由（/feed-copilot/admin/v1/chat 等）
-- [ ] **FC-03**: `tools/product_listing_tools.py` — 商品 Listing 查询工具（迁移自旧代码库）
-- [ ] **FC-04**: `tools/product_listing_update_tools.py` — 商品 Listing 更新工具
-- [ ] **FC-05**: `tools/product_listing_task_tools.py` — 批量任务管理工具
-- [ ] **FC-06**: `tools/product_listing_recommend_tools.py` — 属性推荐工具
-- [ ] **FC-07**: `tools/products_center_tools.py` — Products Center 查询工具
-- [ ] **FC-08**: `tools/products_center_update_tools.py` — Products Center 写入工具
-- [ ] **FC-09**: `tools/feed_events_tools.py` — Feed Events 查询工具
-- [ ] **FC-10**: `tools/plan_tools.py` — Plan 管理工具
+- [x] **FC-01**: `agent.py` — ADK Agent 定义，使用 agent_factory 组装，注册所有 Feed 专属工具
+- [x] **FC-02**: `router.py` — Feed Copilot 专属路由（/feed-copilot/admin/v1/chat 等）
+- [x] **FC-03**: `tools/product_listing_tools.py` — 商品 Listing 查询工具（迁移自旧代码库）
+- [x] **FC-04**: `tools/product_listing_update_tools.py` — 商品 Listing 更新工具
+- [x] **FC-05**: `tools/product_listing_task_tools.py` — 批量任务管理工具
+- [x] **FC-06**: `tools/product_listing_recommend_tools.py` — 属性推荐工具
+- [x] **FC-07**: `tools/products_center_tools.py` — Products Center 查询工具
+- [x] **FC-08**: `tools/products_center_update_tools.py` — Products Center 写入工具
+- [x] **FC-09**: `tools/feed_events_tools.py` — Feed Events 查询工具
+- [x] **FC-10**: `tools/plan_tools.py` — Plan 管理工具
 - [x] **FC-11**: `tools/base_query.py` + `tools/helpers.py` — 工具基类和数据转换工具
-- [ ] **FC-12**: `services/recommend_service.py` — 属性推荐业务逻辑
+- [x] **FC-12**: `services/recommend_service.py` — 属性推荐业务逻辑
 - [x] **FC-13**: `configs/config.py` — Feed Copilot 专属配置（业务服务 URL、Feature Code）
 - [x] **FC-14**: `configs/prompt.py` — Feed Copilot Agent Instruction 加载
 - [x] **FC-15**: `prompts/agent_instruction.md` — Agent 系统 Prompt（Markdown，Langfuse fallback）

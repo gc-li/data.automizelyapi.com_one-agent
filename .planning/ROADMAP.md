@@ -109,9 +109,9 @@ Plans:
   6. Feed Copilot 所有业务工具（product_listing、products_center、feed_events、plan 等）在 agent.py 中注册
 **Plans**: 4 plans
 Plans:
-- [ ] 06-01-PLAN.md — Foundation: pyproject.toml, config, prompt, base_query, helpers
-- [ ] 06-02-PLAN.md — Tools batch 1: product_listing, update, task, feed_events, plan
-- [ ] 06-03-PLAN.md — Tools batch 2: recommend, products_center + recommend endpoint
+- [x] 06-01-PLAN.md — Foundation: pyproject.toml, config, prompt, base_query, helpers
+- [x] 06-02-PLAN.md — Tools batch 1: product_listing, update, task, feed_events, plan
+- [x] 06-03-PLAN.md — Tools batch 2: recommend, products_center + recommend endpoint
 - [ ] 06-04-PLAN.md — Agent assembly, router aggregation, Gateway registration
 
 ### Phase 7: 集成测试与 CI
@@ -133,5 +133,5 @@ Plans:
 | 3. packages/agent-framework ADK 框架层 | 3/3 | Complete   | 2026-03-26 |
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
-| 6. apps/feed-copilot Feed Copilot Sub Agent | 0/4 | Planned    |  |
+| 6. apps/feed-copilot Feed Copilot Sub Agent | 3/4 | In Progress|  |
 | 7. 集成测试与 CI | 0/TBD | Not started | - |
