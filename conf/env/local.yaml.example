@@ -1,0 +1,35 @@
+# One Agent - Local Environment Configuration
+# Copy this file to local.yaml and fill in required values:
+#   cp conf/env/local.yaml.example conf/env/local.yaml
+
+# === REQUIRED ===
+
+# LLM Gateway
+LLM_GATEWAY_BASE_URL: ""          # Internal LLM Gateway address
+LLM_GATEWAY_API_KEY: ""           # LLM Gateway auth key
+
+# Session Service
+SESSION_SERVICE_URL: ""           # Session management service address
+
+# PGVector
+PGVECTOR_DATABASE_URL: ""         # PGVector database connection string
+
+# Langfuse
+LANGFUSE_HOST: ""                 # Langfuse service address
+LANGFUSE_PUBLIC_KEY: ""           # Langfuse public key
+LANGFUSE_SECRET_KEY: ""           # Langfuse secret key
+
+# === OPTIONAL ===
+
+APP_ENV: "local"                  # Runtime environment (local/testing/staging/production)
+LOG_LEVEL: "INFO"                 # Log level
+GCS_BUCKET_NAME: ""              # Google Cloud Storage bucket
+NEWRELIC_LICENSE_KEY: ""          # APM monitoring (non-local only)
+
+# Business service domains (migrated from feed-copilot)
+gcs:
+  project: "aftership-test"
+  bucket: ""
+
+aigc:
+  domain: "http://llms.as-in.io"

@@ -1,0 +1,6 @@
+gcs:
+  project: "aftership-production"
+  bucket: ""
+
+aigc:
+  domain: "http://llms.as-in.com"
