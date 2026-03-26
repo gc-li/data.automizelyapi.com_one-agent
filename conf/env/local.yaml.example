@@ -33,3 +33,19 @@ gcs:
 
 aigc:
   domain: "http://llms.as-in.io"
+
+# Feed Copilot business service domains
+product_listings:
+  domain: ""  # Product listings service domain
+
+products_center:
+  domain: ""  # Products center service domain
+
+feed_service:
+  domain: ""  # Feed service domain
+
+langfuse:
+  domain: ""  # Langfuse service domain
+
+dify:
+  domain: ""  # Dify service domain

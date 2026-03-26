@@ -41,10 +41,12 @@ ENV_SERVICE_CONFIG_PATH = "SERVICE_CONFIG_PATH"
 ENV_NEWRELIC_CONFIG_PATH = "NEWRELIC_CONFIG_PATH"
 ENV_API_KEY = "AM_API_KEY"
 ENV_APP = "APP_ENV"
+ENV_DIFY_RAG_WORKFLOW_KEY = "DIFY_RAG_WORKFLOW_KEY"
 
 # config center variables
 CC_APP_NAME = "app.name"
 CC_GCP_SA = "gcp-auth.service-account"
+CC_DIFY_RAG_WORKFLOW_KEY = "dify.rag-workflow-key"
 
 # loggers
 LOGGER_ACCESS = "one-agent.access"
