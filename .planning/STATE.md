@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Phase 06 Complete
-stopped_at: Phase 7 context gathered
-last_updated: "2026-03-26T14:35:04.268Z"
+status: Phase 07 In Progress
+stopped_at: Completed 07-01-PLAN.md
+last_updated: "2026-03-26T14:53:00.000Z"
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 20
-  completed_plans: 19
+  total_plans: 23
+  completed_plans: 20
 ---
 
 # Project State: One Agent
@@ -23,15 +23,15 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 
 ## Current Status
 
-**Phase:** 6 (Complete)
-**Last Action:** Phase 06 完成 — chat-only sub agent 组装，移除业务工具，使用 packages 能力
-**Next Action:** Plan Phase 07 (集成测试与 CI)
-**Last session:** 2026-03-26T14:35:04.265Z
-**Stopped at:** Phase 7 context gathered
+**Phase:** 7 (In Progress)
+**Last Action:** Phase 07-01 完成 — pytest fixtures and 9 unit tests for packages/core and packages/tools_common
+**Next Action:** Continue Phase 07 (07-02, 07-03)
+**Last session:** 2026-03-26T14:53:00.000Z
+**Stopped at:** Completed 07-01-PLAN.md
 
 ## Active Phase
 
-Phase 06-apps-feed-copilot — COMPLETE (2/2).
+Phase 07-ci — IN PROGRESS (1/3 plans complete).
 
 ## Phase History
 
@@ -55,6 +55,7 @@ Phase 06-apps-feed-copilot — COMPLETE (2/2).
 | 06-apps-feed-copilot Plan 01 | Complete | 2026-03-26 |
 | 06-apps-feed-copilot Plan 04 | Complete | 2026-03-26 |
 | 06-apps-feed-copilot | Complete | 2026-03-26 |
+| 07-ci Plan 01 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -113,3 +114,5 @@ Phase 06-apps-feed-copilot — COMPLETE (2/2).
 | 2026-03-26 | AigcClient fully renamed to LLMGatewayClient in product_listing_recommend_tools | Old client name removed from entire feed_copilot package; consistent with D-16 |
 | 2026-03-26 | jsonable_encoder removed from recommend_service; resp.model_dump() used instead | D-13 compliance: no FastAPI encoder in business logic; Pydantic model_dump() is sufficient |
 | 2026-03-26 | routers/__init__.py exports recommend_router eagerly for Plan 04 consumption | No circular imports; consistent with other package __init__.py eager import pattern |
+| 2026-03-26 | build_request_headers() added to context.py in worktree (Rule 3: missing function needed by tests) | Function existed in main repo but not in this worktree; added to unblock test_build_request_headers |
+| 2026-03-26 | yield fixture pattern in mock_request_context for automatic clear_request_context() teardown | Ensures context var is always cleaned up after each test |
