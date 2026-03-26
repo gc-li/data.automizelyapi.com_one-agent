@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "one-agent-framework"
+version = "0.1.0"
+description = "One Agent Framework - ADK framework layer"
+authors = ["Team Oolong <team-oolong@aftership.com>"]
+packages = [{ include = "one_agent_framework" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+one-agent-core = { path = "../core", develop = true }
+google-adk = ">=1.20,<2.0"
+ag-ui-protocol = ">=0.1.5,<1.0"
+ag-ui-adk = ">=0.4.2,<1.0"
+langfuse = ">=3.8,<4.0"
+fastapi = ">=0.118,<1.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

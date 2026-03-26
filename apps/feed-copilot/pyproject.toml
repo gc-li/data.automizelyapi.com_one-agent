@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "one-agent-feed-copilot"
+version = "0.1.0"
+description = "One Agent Feed Copilot - Feed Copilot sub agent"
+authors = ["Team Oolong <team-oolong@aftership.com>"]
+packages = [{ include = "one_agent_feed_copilot" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+one-agent-framework = { path = "../../packages/agent-framework", develop = true }
+one-agent-tools-common = { path = "../../packages/tools-common", develop = true }
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
