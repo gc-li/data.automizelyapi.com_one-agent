@@ -8,7 +8,7 @@ progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State: One Agent
@@ -23,20 +23,21 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Status
 
 **Phase:** Phase 01 — monorepo
-**Last Action:** Completed 01-monorepo Plan 01 — directory structure, .gitignore, root pyproject.toml, workspace member pyproject.toml files
-**Next Action:** Execute 01-monorepo Plan 02 (dev toolchain: pre-commit, ruff, mypy)
-**Last session:** 2026-03-26T07:47:00Z
-**Stopped at:** Completed 01-monorepo-01-PLAN.md
+**Last Action:** Completed 01-monorepo Plan 02 — conf/ config files, cmd/ scripts, Makefile, Dockerfile
+**Next Action:** Execute 01-monorepo Plan 03 (dev toolchain: pre-commit, ruff, mypy)
+**Last session:** 2026-03-26T07:47:35Z
+**Stopped at:** Completed 01-monorepo-02-PLAN.md
 
 ## Active Phase
 
-Phase 01-monorepo — Plan 01 complete, Plan 02 pending.
+Phase 01-monorepo — Plan 01 complete, Plan 02 complete, Plan 03 pending.
 
 ## Phase History
 
 | Phase | Status | Completed |
 |-------|--------|-----------|
 | 01-monorepo Plan 01 | Complete | 2026-03-26 |
+| 01-monorepo Plan 02 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -57,3 +58,5 @@ Phase 01-monorepo — Plan 01 complete, Plan 02 pending.
 | 2026-03-26 | Plan Check + Verifier enabled | 架构重构风险较高，质量验证必要 |
 | 2026-03-26 | Poetry workspace uses packages[] field in root pyproject.toml | Path dependencies with develop=true for all 5 workspace members |
 | 2026-03-26 | /ENV/ anchored in .gitignore (not bare ENV/) | Prevents matching conf/env/ subdirectory on macOS case-insensitive filesystem |
+| 2026-03-26 | Dockerfile retains python-3.10 base image | Matches existing CI infrastructure; Python 3.11+ target is separate infrastructure concern |
+| 2026-03-26 | Conditional .env sourcing in shell scripts | Uses [ -f .env ] && . .env pattern to avoid failures on machines without .env file |

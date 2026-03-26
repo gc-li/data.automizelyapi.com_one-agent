@@ -29,7 +29,7 @@
 **Plans**: 3 plans
 Plans:
 - [x] 01-01-PLAN.md — Directory structure, Poetry workspace, .gitignore
-- [ ] 01-02-PLAN.md — Config files, scripts, Makefile, Dockerfile
+- [x] 01-02-PLAN.md — Config files, scripts, Makefile, Dockerfile
 - [ ] 01-03-PLAN.md — Pre-commit hooks and poetry install validation
 
 ### Phase 2: packages/core 共享基础设施
