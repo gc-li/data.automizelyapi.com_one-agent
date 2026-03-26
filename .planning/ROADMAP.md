@@ -37,19 +37,24 @@ Plans:
 **Depends on**: Phase 1
 **Requirements**: CORE-01, CORE-02, CORE-03, CORE-04, CORE-05, CORE-06, CORE-07, CORE-08, CORE-09, CORE-10, CORE-11, CORE-12
 **Success Criteria** (what must be TRUE):
-  1. `from one_agent_core.clients.http_client import HttpClient` 导入成功
-  2. `from one_agent_core.clients.llm_gateway_client import LLMGatewayClient` 导入成功
-  3. `from one_agent_core.utils.context import RequestContext` 导入成功，RequestContext 包含 A2A 上下文字段
+  1. `from core.clients.http_client import HttpClient` 导入成功
+  2. `from core.clients.llm_gateway_client import LLMGatewayClient` 导入成功
+  3. `from core.utils.context import RequestContext` 导入成功，RequestContext 包含 A2A 上下文字段
   4. packages/core/ 内无任何 Feed Copilot 业务逻辑（grep `feed_copilot` 返回空）
   5. packages/core/ 内无对 apps/ 的导入（单向依赖验证）
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 02-01-PLAN.md — pyproject.toml update, constants, exceptions, schemas
+- [ ] 02-02-PLAN.md — Utility modules (log, cpu, io, header)
+- [ ] 02-03-PLAN.md — Config modules and remaining utils (context, gcs)
+- [ ] 02-04-PLAN.md — HTTP client, LLM Gateway client, package validation
 
 ### Phase 3: packages/agent-framework ADK 框架层
 **Goal**: 构建可复用的 ADK 框架层，提取 Agent 组装工厂、泛化 Chat 流程和通用路由，使每个 Sub Agent 只需调用 create_agent() 即可组装自己的 ADK agent
 **Depends on**: Phase 2
 **Requirements**: FWRK-01, FWRK-02, FWRK-03, FWRK-04, FWRK-05, FWRK-06, FWRK-07, FWRK-08, FWRK-09, FWRK-10, FWRK-11, FWRK-12, FWRK-13, FWRK-14, FWRK-15
 **Success Criteria** (what must be TRUE):
-  1. `from one_agent_framework.handlers.agent_factory import create_agent` 导入成功
+  1. `from agent_framework.handlers.agent_factory import create_agent` 导入成功
   2. `create_agent(name="test", model=..., tools=[], instruction_fn=lambda ctx: "test")` 返回有效 LlmAgent
   3. `chat_service.py` 无任何 Feed Copilot 专属逻辑（grep `feed_copilot` 返回空）
   4. packages/agent-framework/ 内无对 apps/ 的导入（单向依赖验证）
@@ -61,9 +66,9 @@ Plans:
 **Depends on**: Phase 2
 **Requirements**: TOOL-01, TOOL-02, TOOL-03, TOOL-04
 **Success Criteria** (what must be TRUE):
-  1. `from one_agent_tools_common.general_tools import detect_jailbreak` 导入成功
-  2. `from one_agent_tools_common.ui_tools import display_followup_questions` 导入成功
-  3. `from one_agent_tools_common.knowledge_tools import search_knowledge_base` 导入成功
+  1. `from tools_common.general_tools import detect_jailbreak` 导入成功
+  2. `from tools_common.ui_tools import display_followup_questions` 导入成功
+  3. `from tools_common.knowledge_tools import search_knowledge_base` 导入成功
   4. `detect_jailbreak` 可作为 ADK `before_model_callback` 注册到 LlmAgent
   5. packages/tools-common/ 内无对 apps/ 的导入（单向依赖验证）
 **Plans**: TBD
@@ -102,14 +107,13 @@ Plans:
   2. `poetry run pytest tests/ --cov=packages --cov-report=term-missing` 覆盖率 ≥ 60%
   3. `.github/workflows/pytest.yml` 存在且在 push 时触发
   4. 测试结构镜像代码结构：tests/packages/ + tests/apps/
-**Plans**: TBD
 
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Monorepo 脚手架与开发工具链 | 1/3 | In Progress|  |
-| 2. packages/core 共享基础设施 | 0/TBD | Not started | - |
+| 1. Monorepo 脚手架与开发工具链 | 3/3 | Complete | 2026-03-26 |
+| 2. packages/core 共享基础设施 | 0/4 | Planning complete | - |
 | 3. packages/agent-framework ADK 框架层 | 0/TBD | Not started | - |
 | 4. packages/tools-common 通用工具 | 0/TBD | Not started | - |
 | 5. apps/gateway 公共 HTTP 入口 | 0/TBD | Not started | - |
