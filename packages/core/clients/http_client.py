@@ -9,6 +9,7 @@ from time import sleep
 
 import httpx
 import newrelic.agent
+
 from core.configs.config import DEFAULT_REQUEST_TIMEOUT, DEFAULT_RETRY, DEFAULT_RETRY_TIME
 
 
@@ -42,16 +43,14 @@ class HttpClient:
                         return output
                     else:
                         messages.append(
-                            "Failed to request url {} with status {}, content: {}".format(
-                                url, resp.status_code, resp.content
-                            )
+                            f"Failed to request url {url} with status {resp.status_code}, content: {resp.content}"
                         )
                         await asyncio.sleep(DEFAULT_RETRY_TIME)
                 except Exception as e:
-                    messages.append("Failed to request url {} with the following exception: {}".format(url, repr(e)))
+                    messages.append(f"Failed to request url {url} with the following exception: {repr(e)}")
                     await asyncio.sleep(DEFAULT_RETRY_TIME)
             raise httpx.RequestError(
-                "Failed to request url {} after {} retries, with messages {}".format(url, retry, messages)
+                f"Failed to request url {url} after {retry} retries, with messages {messages}"
             )
 
     @classmethod
@@ -82,16 +81,14 @@ class HttpClient:
                     return output
                 else:
                     messages.append(
-                        "Failed to request url {} with status {}, content: {}".format(
-                            url, resp.status_code, resp.content
-                        )
+                        f"Failed to request url {url} with status {resp.status_code}, content: {resp.content}"
                     )
                     sleep(DEFAULT_RETRY_TIME)
             except Exception as e:
-                messages.append("Failed to request url {} with the following exception: {}".format(url, repr(e)))
+                messages.append(f"Failed to request url {url} with the following exception: {repr(e)}")
                 sleep(DEFAULT_RETRY_TIME)
         raise httpx.RequestError(
-            "Failed to request url {} after {} retries, with error messages {}".format(url, retry, messages)
+            f"Failed to request url {url} after {retry} retries, with error messages {messages}"
         )
 
     @classmethod
@@ -123,16 +120,14 @@ class HttpClient:
                         return output
                     else:
                         messages.append(
-                            "Failed to request url {} with status {}, content: {}".format(
-                                url, resp.status_code, resp.content
-                            )
+                            f"Failed to request url {url} with status {resp.status_code}, content: {resp.content}"
                         )
                         await asyncio.sleep(DEFAULT_RETRY_TIME)
                 except Exception as e:
-                    messages.append("Failed to request url {} with the following exception: {}".format(url, repr(e)))
+                    messages.append(f"Failed to request url {url} with the following exception: {repr(e)}")
                     await asyncio.sleep(DEFAULT_RETRY_TIME)
             raise httpx.RequestError(
-                "Failed to request url {} after {} retries, with messages {}".format(url, retry, messages)
+                f"Failed to request url {url} after {retry} retries, with messages {messages}"
             )
 
     @classmethod
@@ -163,16 +158,14 @@ class HttpClient:
                     return output
                 else:
                     messages.append(
-                        "Failed to request url {} with status {}, content: {}".format(
-                            url, resp.status_code, resp.content
-                        )
+                        f"Failed to request url {url} with status {resp.status_code}, content: {resp.content}"
                     )
                     sleep(DEFAULT_RETRY_TIME)
             except Exception as e:
-                messages.append("Failed to request url {} with the following exception: {}".format(url, repr(e)))
+                messages.append(f"Failed to request url {url} with the following exception: {repr(e)}")
                 sleep(DEFAULT_RETRY_TIME)
         raise httpx.RequestError(
-            "Failed to request url {} after {} retries, with error messages {}".format(url, retry, messages)
+            f"Failed to request url {url} after {retry} retries, with error messages {messages}"
         )
 
     @classmethod
@@ -203,14 +196,12 @@ class HttpClient:
                     return output
                 else:
                     messages.append(
-                        "Failed to request url {} with status {}, content: {}".format(
-                            url, resp.status_code, resp.content
-                        )
+                        f"Failed to request url {url} with status {resp.status_code}, content: {resp.content}"
                     )
                     sleep(DEFAULT_RETRY_TIME)
             except Exception as e:
-                messages.append("Failed to request url {} with the following exception: {}".format(url, repr(e)))
+                messages.append(f"Failed to request url {url} with the following exception: {repr(e)}")
                 sleep(DEFAULT_RETRY_TIME)
         raise httpx.RequestError(
-            "Failed to request url {} after {} retries, with error messages {}".format(url, retry, messages)
+            f"Failed to request url {url} after {retry} retries, with error messages {messages}"
         )
