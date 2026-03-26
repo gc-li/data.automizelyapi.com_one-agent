@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from agent_framework.routers.health_router import router as health_router
+from feed_copilot.router import router as feed_copilot_router
 from gateway.middleware import RequestLoggingMiddleware
 
 app = FastAPI()
@@ -19,10 +20,9 @@ app.add_middleware(
 # Request logging middleware — per D-07
 app.add_middleware(RequestLoggingMiddleware)
 
-# Routers — per D-12 (health only in Phase 5)
+# Routers — per D-12
 app.include_router(health_router)
-
-# TODO: Phase 6 — app.include_router(feed_copilot_router)
+app.include_router(feed_copilot_router)
 
 
 @app.on_event("startup")
