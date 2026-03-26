@@ -30,7 +30,7 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 - ✓ conf/ 多环境配置（local/testing/staging/production）— Validated in Phase 01: monorepo
 - ✓ packages/core/：通用 HTTP 客户端、常量、异常、Schema、工具函数 — Validated in Phase 02: packages-core
 - ✓ packages/agent-framework/：ADK 封装层（Agent Factory、Chat Service、Routers）— Validated in Phase 03: packages-agent-framework-adk
-- [ ] packages/tools-common/：跨 Agent 通用工具（Jailbreak、RAG）
+- ✓ packages/tools-common/：跨 Agent 通用工具（Jailbreak、RAG）— Validated in Phase 04: packages-tools-common
 - [ ] apps/gateway/：公共 HTTP 入口（薄层），注册各 Sub Agent 路由
 - [ ] apps/feed-copilot/：Feed Copilot Sub Agent（迁移自旧代码库业务逻辑）
 - [ ] 架构约束执行：单向依赖（apps → packages）、Sub Agent 隔离、packages 无状态
