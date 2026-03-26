@@ -93,7 +93,7 @@ Plans:
   5. Gunicorn 配置文件存在且包含 worker 数量计算逻辑
 **Plans**: 2 plans
 Plans:
-- [ ] 05-01-PLAN.md — Initialize, middleware, Gunicorn config (foundation modules)
+- [x] 05-01-PLAN.md — Initialize, middleware, Gunicorn config (foundation modules)
 - [ ] 05-02-PLAN.md — FastAPI main.py entry point and run_server.sh fix
 
 ### Phase 6: apps/feed-copilot Feed Copilot Sub Agent
@@ -127,6 +127,6 @@ Plans:
 | 2. packages/core 共享基础设施 | 5/5 | Complete   | 2026-03-26 |
 | 3. packages/agent-framework ADK 框架层 | 3/3 | Complete   | 2026-03-26 |
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
-| 5. apps/gateway 公共 HTTP 入口 | 0/2 | Not started | - |
+| 5. apps/gateway 公共 HTTP 入口 | 1/2 | In Progress|  |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 0/TBD | Not started | - |
 | 7. 集成测试与 CI | 0/TBD | Not started | - |
