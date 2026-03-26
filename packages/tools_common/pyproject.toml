@@ -8,6 +8,7 @@ packages = [{ include = "tools_common", from = ".." }]
 [tool.poetry.dependencies]
 python = ">=3.11,<3.13"
 one-agent-core = { path = "../core", develop = true }
+google-adk = ">=1.0.0"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
