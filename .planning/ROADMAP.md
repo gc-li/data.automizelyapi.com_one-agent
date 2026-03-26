@@ -10,7 +10,7 @@
 - [x] **Phase 2: packages/core 共享基础设施** - 提取 HTTP 客户端、常量、异常、Schema、工具函数和核心配置到 packages/core/ (completed 2026-03-26)
 - [x] **Phase 3: packages/agent-framework ADK 框架层** - 提取 Agent Factory、泛化 Chat Service、通用路由层和框架配置到 packages/agent-framework/ (completed 2026-03-26)
 - [x] **Phase 4: packages/tools-common 通用工具** - 提取 Jailbreak 检测、Followup UI 工具和 RAG 知识库工具到 packages/tools-common/ (completed 2026-03-26)
-- [ ] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置）
+- [x] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置） (completed 2026-03-26)
 - [ ] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 迁移 Feed Copilot 业务工具、组装 Sub Agent、在 Gateway 注册路由
 - [ ] **Phase 7: 集成测试与 CI** - 建立测试框架、单元测试、集成测试、GitHub Actions CI
 
@@ -94,7 +94,7 @@ Plans:
 **Plans**: 2 plans
 Plans:
 - [x] 05-01-PLAN.md — Initialize, middleware, Gunicorn config (foundation modules)
-- [ ] 05-02-PLAN.md — FastAPI main.py entry point and run_server.sh fix
+- [x] 05-02-PLAN.md — FastAPI main.py entry point and run_server.sh fix
 
 ### Phase 6: apps/feed-copilot Feed Copilot Sub Agent
 **Goal**: 将旧代码库 Feed Copilot 业务逻辑迁移为符合新架构的第一个 Sub Agent，API 路径向后兼容（/feed-copilot/admin/v1/*），并在 Gateway 注册
@@ -127,6 +127,6 @@ Plans:
 | 2. packages/core 共享基础设施 | 5/5 | Complete   | 2026-03-26 |
 | 3. packages/agent-framework ADK 框架层 | 3/3 | Complete   | 2026-03-26 |
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
-| 5. apps/gateway 公共 HTTP 入口 | 1/2 | In Progress|  |
+| 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 0/TBD | Not started | - |
 | 7. 集成测试与 CI | 0/TBD | Not started | - |

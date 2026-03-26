@@ -57,11 +57,11 @@
 
 ### Gateway Application (apps/gateway/)
 
-- [ ] **GW-01**: `main.py` — FastAPI 应用入口，注册所有 Sub Agent 路由
+- [x] **GW-01**: `main.py` — FastAPI 应用入口，注册所有 Sub Agent 路由
 - [x] **GW-02**: `initialize.py` — 启动初始化（NewRelic、GCP Service Account 凭据写入）
 - [x] **GW-03**: `middleware/` — 公共中间件（CORS、请求日志）
 - [x] **GW-04**: `configs/gunicorn.py` — Gunicorn WSGI 服务器配置
-- [ ] **GW-05**: `pyproject.toml` — 依赖 agent-framework、FastAPI、uvicorn、gunicorn
+- [x] **GW-05**: `pyproject.toml` — 依赖 agent-framework、FastAPI、uvicorn、gunicorn
 
 ### Feed Copilot Sub Agent (apps/feed-copilot/)
 

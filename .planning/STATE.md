@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Executing Phase 05
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-26T10:53:00.858Z"
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-03-26T10:56:19.018Z"
 progress:
   total_phases: 7
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 15
-  completed_plans: 14
+  completed_plans: 15
 ---
 
 # Project State: One Agent
@@ -24,14 +24,14 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Status
 
 **Phase:** 5
-**Last Action:** Completed 05-apps-gateway-http Plan 01 — gateway initialize.py, middleware/logging.py, configs/gunicorn.py
-**Next Action:** Execute Phase 05 Plan 02 (main.py FastAPI app assembly)
-**Last session:** 2026-03-26T10:53:00.855Z
-**Stopped at:** Completed 05-01-PLAN.md
+**Last Action:** Completed 05-apps-gateway-http Plan 02 — main.py FastAPI app assembly, run_server.sh path fix
+**Next Action:** Execute Phase 06 (apps-feed-copilot)
+**Last session:** 2026-03-26T10:56:19.015Z
+**Stopped at:** Completed 05-02-PLAN.md
 
 ## Active Phase
 
-Phase 05-apps-gateway-http — IN PROGRESS (1/2).
+Phase 05-apps-gateway-http — COMPLETE (2/2).
 
 ## Phase History
 
@@ -51,6 +51,7 @@ Phase 05-apps-gateway-http — IN PROGRESS (1/2).
 | 04-packages-tools-common Plan 01 | Complete | 2026-03-26 |
 | 04-packages-tools-common Plan 02 | Complete | 2026-03-26 |
 | 05-apps-gateway-http Plan 01 | Complete | 2026-03-26 |
+| 05-apps-gateway-http Plan 02 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -101,3 +102,5 @@ Phase 05-apps-gateway-http — IN PROGRESS (1/2).
 | 2026-03-26 | search_knowledge_base factory pattern — each Sub Agent injects Dify credentials; _search closure holds ADK docstring | No module-level config globals; per D-07 and D-09 |
 | 2026-03-26 | init_dependents() wraps all ops in try/except — failures logged not raised | D-03 graceful degradation for GCP/config-center setup in gateway initialize.py |
 | 2026-03-26 | gunicorn proc_name=one-agent-gateway; all imports updated to core.* | Renamed from old single-repo name; monorepo import paths enforced |
+| 2026-03-26 | main.py is thin gateway layer: middleware + include_router only, no business logic (D-12) | startup_log lazy-imports core config vars; CORS allow_credentials=False for internal API |
+| 2026-03-26 | run_server.sh gunicorn path: gateway.main:app (Poetry workspace packages[] field makes gateway top-level) | Old placeholder apps.gateway.one_agent_gateway.main:app removed |
