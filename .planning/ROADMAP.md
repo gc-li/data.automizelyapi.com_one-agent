@@ -91,7 +91,10 @@ Plans:
   3. apps/gateway/main.py 无业务逻辑，仅包含 include_router() 调用
   4. CORS 中间件和请求日志中间件已注册
   5. Gunicorn 配置文件存在且包含 worker 数量计算逻辑
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 05-01-PLAN.md — Initialize, middleware, Gunicorn config (foundation modules)
+- [ ] 05-02-PLAN.md — FastAPI main.py entry point and run_server.sh fix
 
 ### Phase 6: apps/feed-copilot Feed Copilot Sub Agent
 **Goal**: 将旧代码库 Feed Copilot 业务逻辑迁移为符合新架构的第一个 Sub Agent，API 路径向后兼容（/feed-copilot/admin/v1/*），并在 Gateway 注册
@@ -124,6 +127,6 @@ Plans:
 | 2. packages/core 共享基础设施 | 5/5 | Complete   | 2026-03-26 |
 | 3. packages/agent-framework ADK 框架层 | 3/3 | Complete   | 2026-03-26 |
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
-| 5. apps/gateway 公共 HTTP 入口 | 0/TBD | Not started | - |
+| 5. apps/gateway 公共 HTTP 入口 | 0/2 | Not started | - |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 0/TBD | Not started | - |
 | 7. 集成测试与 CI | 0/TBD | Not started | - |
