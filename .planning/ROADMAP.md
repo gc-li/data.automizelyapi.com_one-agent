@@ -28,7 +28,7 @@
   5. `cmd/run_server.sh` 和 `cmd/run_adk.sh` 存在且可执行
 **Plans**: 3 plans
 Plans:
-- [ ] 01-01-PLAN.md — Directory structure, Poetry workspace, .gitignore
+- [x] 01-01-PLAN.md — Directory structure, Poetry workspace, .gitignore
 - [ ] 01-02-PLAN.md — Config files, scripts, Makefile, Dockerfile
 - [ ] 01-03-PLAN.md — Pre-commit hooks and poetry install validation
 
@@ -108,7 +108,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Monorepo 脚手架与开发工具链 | 0/3 | Planned | - |
+| 1. Monorepo 脚手架与开发工具链 | 1/3 | In Progress|  |
 | 2. packages/core 共享基础设施 | 0/TBD | Not started | - |
 | 3. packages/agent-framework ADK 框架层 | 0/TBD | Not started | - |
 | 4. packages/tools-common 通用工具 | 0/TBD | Not started | - |
