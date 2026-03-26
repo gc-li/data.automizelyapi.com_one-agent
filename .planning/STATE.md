@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-26T08:18:38.313Z"
+status: Executing Phase 02
+stopped_at: Completed 02-packages-core Plan 01 — constants, exceptions, schemas
+last_updated: "2026-03-26T09:37:00.000Z"
 progress:
   total_phases: 7
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 7
+  completed_plans: 4
 ---
 
 # Project State: One Agent
@@ -19,19 +19,19 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** 各业务域 Sub Agent 能独立迭代，同时共享同一套基础设施，使平台可无限扩展且易于调试。
-**Current focus:** Phase 01 — monorepo
+**Current focus:** Phase 02 — packages-core
 
 ## Current Status
 
 **Phase:** 2
-**Last Action:** Completed 01-monorepo Plan 03 — pre-commit hooks, poetry install validation
-**Next Action:** Begin Phase 02 (packages/core implementation)
-**Last session:** 2026-03-26T08:18:38.310Z
-**Stopped at:** Phase 2 context gathered
+**Last Action:** Completed 02-packages-core Plan 01 — constants, exceptions, schemas
+**Next Action:** Begin Phase 02 Plan 02 (packages/core utils module)
+**Last session:** 2026-03-26T09:37:00.000Z
+**Stopped at:** Completed 02-packages-core Plan 01
 
 ## Active Phase
 
-Phase 01-monorepo — All 3 plans complete. Phase complete.
+Phase 02-packages-core — Plan 01 complete (1/4).
 
 ## Phase History
 
@@ -40,6 +40,7 @@ Phase 01-monorepo — All 3 plans complete. Phase complete.
 | 01-monorepo Plan 01 | Complete | 2026-03-26 |
 | 01-monorepo Plan 02 | Complete | 2026-03-26 |
 | 01-monorepo Plan 03 | Complete | 2026-03-26 |
+| 02-packages-core Plan 01 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -64,3 +65,6 @@ Phase 01-monorepo — All 3 plans complete. Phase complete.
 | 2026-03-26 | Conditional .env sourcing in shell scripts | Uses [ -f .env ] && . .env pattern to avoid failures on machines without .env file |
 | 2026-03-26 | ruff replaces isort+black+flake8 in pre-commit | Single tool for lint, import sort, and formatting in monorepo hooks |
 | 2026-03-26 | Placeholder sub-agent dirs use .gitkeep not __init__.py | Hyphenated dir names are invalid Python package names; __init__.py caused ruff N999 and mypy errors |
+| 2026-03-26 | USER_RESOURCE_CONTEXT_KEY placed in constants/constant.py | Breaks circular dependency that would occur if configs/config.py imports from core |
+| 2026-03-26 | schemas/dataflow.py deferred to Phase 3 | Requires FastAPI dependency — core must not depend on FastAPI (D-13) |
+| 2026-03-26 | Langfuse/Dify constants excluded from core | Business-specific; Langfuse → Phase 3, Dify → Phase 6 (D-20) |

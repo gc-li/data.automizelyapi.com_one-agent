@@ -44,7 +44,7 @@ Plans:
   5. packages/core/ 内无对 apps/ 的导入（单向依赖验证）
 **Plans**: 4 plans
 Plans:
-- [ ] 02-01-PLAN.md — pyproject.toml update, constants, exceptions, schemas
+- [x] 02-01-PLAN.md — pyproject.toml update, constants, exceptions, schemas
 - [ ] 02-02-PLAN.md — Utility modules (log, cpu, io, header)
 - [ ] 02-03-PLAN.md — Config modules and remaining utils (context, gcs)
 - [ ] 02-04-PLAN.md — HTTP client, LLM Gateway client, package validation
@@ -113,7 +113,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Monorepo 脚手架与开发工具链 | 3/3 | Complete | 2026-03-26 |
-| 2. packages/core 共享基础设施 | 0/4 | Planning complete | - |
+| 2. packages/core 共享基础设施 | 1/4 | In Progress|  |
 | 3. packages/agent-framework ADK 框架层 | 0/TBD | Not started | - |
 | 4. packages/tools-common 通用工具 | 0/TBD | Not started | - |
 | 5. apps/gateway 公共 HTTP 入口 | 0/TBD | Not started | - |
