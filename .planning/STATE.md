@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-stopped_at: Completed 05-02-PLAN.md
-last_updated: "2026-03-26T11:00:30.392Z"
+status: In Progress
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-03-26T13:22:53Z"
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 15
-  completed_plans: 15
+  total_plans: 16
+  completed_plans: 16
 ---
 
 # Project State: One Agent
@@ -19,19 +19,19 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** 各业务域 Sub Agent 能独立迭代，同时共享同一套基础设施，使平台可无限扩展且易于调试。
-**Current focus:** Phase 05 — apps-gateway-http
+**Current focus:** Phase 06 — apps-feed-copilot
 
 ## Current Status
 
 **Phase:** 6
-**Last Action:** Completed 05-apps-gateway-http Plan 02 — main.py FastAPI app assembly, run_server.sh path fix
-**Next Action:** Execute Phase 06 (apps-feed-copilot)
-**Last session:** 2026-03-26T10:56:19.015Z
-**Stopped at:** Completed 05-02-PLAN.md
+**Last Action:** Completed 06-apps-feed-copilot Plan 01 — feed_copilot configs, prompt loader, base_query, helpers foundation
+**Next Action:** Execute Phase 06 Plan 02 (apps-feed-copilot — tool migration)
+**Last session:** 2026-03-26T13:22:53Z
+**Stopped at:** Completed 06-01-PLAN.md
 
 ## Active Phase
 
-Phase 05-apps-gateway-http — COMPLETE (2/2).
+Phase 06-apps-feed-copilot — IN PROGRESS (1/?).
 
 ## Phase History
 
@@ -52,6 +52,7 @@ Phase 05-apps-gateway-http — COMPLETE (2/2).
 | 04-packages-tools-common Plan 02 | Complete | 2026-03-26 |
 | 05-apps-gateway-http Plan 01 | Complete | 2026-03-26 |
 | 05-apps-gateway-http Plan 02 | Complete | 2026-03-26 |
+| 06-apps-feed-copilot Plan 01 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -104,3 +105,6 @@ Phase 05-apps-gateway-http — COMPLETE (2/2).
 | 2026-03-26 | gunicorn proc_name=one-agent-gateway; all imports updated to core.* | Renamed from old single-repo name; monorepo import paths enforced |
 | 2026-03-26 | main.py is thin gateway layer: middleware + include_router only, no business logic (D-12) | startup_log lazy-imports core config vars; CORS allow_credentials=False for internal API |
 | 2026-03-26 | run_server.sh gunicorn path: gateway.main:app (Poetry workspace packages[] field makes gateway top-level) | Old placeholder apps.gateway.one_agent_gateway.main:app removed |
+| 2026-03-26 | Business URL constants in feed_copilot.configs.config (not core) | D-11, D-12 compliance: packages/core is infra-only |
+| 2026-03-26 | ENV_DIFY_RAG_WORKFLOW_KEY and CC_DIFY_RAG_WORKFLOW_KEY added to core.constants.constant in Phase 6 | D-20 delivery: Dify constants deferred from Phase 2 |
+| 2026-03-26 | tools/__init__.py is empty placeholder in Plan 01 | Aggregated exports require all tool files to exist first; added in Plan 03 |
