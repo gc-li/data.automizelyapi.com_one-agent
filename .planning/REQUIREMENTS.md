@@ -17,8 +17,8 @@
 
 ### Core Package (packages/core/)
 
-- [ ] **CORE-01**: `clients/http_client.py` — 通用异步/同步 HTTP 客户端，含重试和超时
-- [ ] **CORE-02**: `clients/llm_gateway_client.py` — LLM Gateway API 客户端（从 aigc_client 迁移重命名）
+- [x] **CORE-01**: `clients/http_client.py` — 通用异步/同步 HTTP 客户端，含重试和超时
+- [x] **CORE-02**: `clients/llm_gateway_client.py` — LLM Gateway API 客户端（从 aigc_client 迁移重命名）
 - [x] **CORE-03**: `constants/` — 公共常量（Header Key、HTTP Code、Business Code）
 - [x] **CORE-04**: `exceptions/` — 统一异常类（BusinessError、InternalError 及子类）
 - [x] **CORE-05**: `schemas/request.py` — 通用请求模型（FeedbackRequest 等泛化版）

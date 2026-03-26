@@ -7,7 +7,7 @@
 ## Phases
 
 - [ ] **Phase 1: Monorepo 脚手架与开发工具链** - 建立完整目录结构、Poetry Workspace、pre-commit、Makefile、Dockerfile 和 conf/ 多环境配置
-- [ ] **Phase 2: packages/core 共享基础设施** - 提取 HTTP 客户端、常量、异常、Schema、工具函数和核心配置到 packages/core/
+- [x] **Phase 2: packages/core 共享基础设施** - 提取 HTTP 客户端、常量、异常、Schema、工具函数和核心配置到 packages/core/ (completed 2026-03-26)
 - [ ] **Phase 3: packages/agent-framework ADK 框架层** - 提取 Agent Factory、泛化 Chat Service、通用路由层和框架配置到 packages/agent-framework/
 - [ ] **Phase 4: packages/tools-common 通用工具** - 提取 Jailbreak 检测、Followup UI 工具和 RAG 知识库工具到 packages/tools-common/
 - [ ] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置）
@@ -48,7 +48,7 @@ Plans:
 - [x] 02-02-PLAN.md — Utility modules (log, cpu, io, header)
 - [x] 02-03-PLAN.md — Config modules and remaining utils (context, gcs)
 - [x] 02-04-PLAN.md — HTTP client, LLM Gateway client, package validation
-- [ ] 02-05-PLAN.md — Gap closure: dataflow.py schema, requests dependency
+- [x] 02-05-PLAN.md — Gap closure: dataflow.py schema, requests dependency
 
 ### Phase 3: packages/agent-framework ADK 框架层
 **Goal**: 构建可复用的 ADK 框架层，提取 Agent 组装工厂、泛化 Chat 流程和通用路由，使每个 Sub Agent 只需调用 create_agent() 即可组装自己的 ADK agent
@@ -114,7 +114,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Monorepo 脚手架与开发工具链 | 3/3 | Complete | 2026-03-26 |
-| 2. packages/core 共享基础设施 | 4/5 | Gap closure |  |
+| 2. packages/core 共享基础设施 | 5/5 | Complete   | 2026-03-26 |
 | 3. packages/agent-framework ADK 框架层 | 0/TBD | Not started | - |
 | 4. packages/tools-common 通用工具 | 0/TBD | Not started | - |
 | 5. apps/gateway 公共 HTTP 入口 | 0/TBD | Not started | - |
