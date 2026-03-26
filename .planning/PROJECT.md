@@ -25,16 +25,16 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 
 ### Active
 
-- [ ] Python Monorepo 结构：`apps/` + `packages/` + Poetry Workspace
+- ✓ Python Monorepo 结构：`apps/` + `packages/` + Poetry Workspace — Validated in Phase 01: monorepo
+- ✓ pre-commit 代码质量工具链（ruff + mypy + pre-commit-hooks）— Validated in Phase 01: monorepo
+- ✓ conf/ 多环境配置（local/testing/staging/production）— Validated in Phase 01: monorepo
 - [ ] packages/core/：通用 HTTP 客户端、常量、异常、Schema、工具函数
 - [ ] packages/agent-framework/：ADK 封装层（Agent Factory、Chat Service、Routers）
 - [ ] packages/tools-common/：跨 Agent 通用工具（Jailbreak、RAG）
 - [ ] apps/gateway/：公共 HTTP 入口（薄层），注册各 Sub Agent 路由
 - [ ] apps/feed-copilot/：Feed Copilot Sub Agent（迁移自旧代码库业务逻辑）
 - [ ] 架构约束执行：单向依赖（apps → packages）、Sub Agent 隔离、packages 无状态
-- [ ] pre-commit 代码质量工具链
 - [ ] 测试框架（镜像 apps/ + packages/ 结构）
-- [ ] conf/ 多环境配置（local/testing/staging/production）
 - [ ] Sub Agent 扩展文档（新增 Sub Agent 操作指南）
 
 ### Out of Scope
@@ -68,7 +68,7 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Python Monorepo with Poetry Workspace | 统一依赖管理、单向依赖约束、独立打包部署 | — Pending |
+| Python Monorepo with Poetry Workspace | 统一依赖管理、单向依赖约束、独立打包部署 | ✓ Validated Phase 01 — Poetry workspace works, all 5 members importable |
 | Gateway 作为薄层入口 | 不在 gateway 做业务逻辑，仅路由注册和中间件 | — Pending |
 | Agent Factory 模式 | 从 chat_handler 提取，让每个 Sub Agent 用统一方式组装 ADK agent | — Pending |
 | Feed Copilot 业务工具下沉到 apps/feed-copilot/ | 严格隔离业务逻辑，不污染 packages | — Pending |
@@ -92,4 +92,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after initialization*
+*Last updated: 2026-03-26 after Phase 01 (monorepo) completion*
