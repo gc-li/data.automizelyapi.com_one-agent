@@ -12,3 +12,7 @@ class FeedbackRequestData(BaseModel):
     run_id: Optional[str] = None
     score: Optional[float] = None  # 0-1 float for LLM evaluation regression
     comment: Optional[str] = None
+
+
+class RecommendAttributesRequestData(BaseModel):
+    product_listing_ids: list[str]
