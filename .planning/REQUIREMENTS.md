@@ -52,7 +52,7 @@
 
 - [x] **TOOL-01**: `general_tools.py` — Jailbreak Detection（`detect_jailbreak` ADK before_model_callback）
 - [x] **TOOL-02**: `ui_tools.py` — Followup 问题显示工具（`display_followup_questions`，从 general_tools 拆分）
-- [ ] **TOOL-03**: `knowledge_tools.py` — RAG 知识库检索工具（泛化 RAG 接口，支持多后端）
+- [x] **TOOL-03**: `knowledge_tools.py` — RAG 知识库检索工具（泛化 RAG 接口，支持多后端）
 - [x] **TOOL-04**: `pyproject.toml` — 依赖 core package
 
 ### Gateway Application (apps/gateway/)
