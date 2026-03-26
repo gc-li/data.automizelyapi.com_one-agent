@@ -31,7 +31,7 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 - ✓ packages/core/：通用 HTTP 客户端、常量、异常、Schema、工具函数 — Validated in Phase 02: packages-core
 - ✓ packages/agent-framework/：ADK 封装层（Agent Factory、Chat Service、Routers）— Validated in Phase 03: packages-agent-framework-adk
 - ✓ packages/tools-common/：跨 Agent 通用工具（Jailbreak、RAG）— Validated in Phase 04: packages-tools-common
-- [ ] apps/gateway/：公共 HTTP 入口（薄层），注册各 Sub Agent 路由
+- ✓ apps/gateway/：公共 HTTP 入口（薄层），注册各 Sub Agent 路由 — Validated in Phase 05: apps-gateway-http
 - [ ] apps/feed-copilot/：Feed Copilot Sub Agent（迁移自旧代码库业务逻辑）
 - [ ] 架构约束执行：单向依赖（apps → packages）、Sub Agent 隔离、packages 无状态
 - [ ] 测试框架（镜像 apps/ + packages/ 结构）
@@ -69,7 +69,7 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Python Monorepo with Poetry Workspace | 统一依赖管理、单向依赖约束、独立打包部署 | ✓ Validated Phase 01 — Poetry workspace works, all 5 members importable |
-| Gateway 作为薄层入口 | 不在 gateway 做业务逻辑，仅路由注册和中间件 | — Pending |
+| Gateway 作为薄层入口 | 不在 gateway 做业务逻辑，仅路由注册和中间件 | ✓ Validated Phase 05 — main.py contains only middleware + include_router, /v1/whoami returns 200 |
 | Agent Factory 模式 | 从 chat_handler 提取，让每个 Sub Agent 用统一方式组装 ADK agent | ✓ Validated Phase 03 — create_agent() factory in agent_framework.handlers.agent_factory |
 | Feed Copilot 业务工具下沉到 apps/feed-copilot/ | 严格隔离业务逻辑，不污染 packages | — Pending |
 | Config 拆分（core + sub-agent 各自持有） | packages 无状态原则，Sub Agent 自己管理业务 URL 配置 | — Pending |
