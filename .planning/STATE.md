@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: In Progress
-stopped_at: Completed 06-01-PLAN.md
-last_updated: "2026-03-26T13:22:53Z"
+stopped_at: Completed 06-04-PLAN.md
+last_updated: "2026-03-26T13:43:21Z"
 progress:
   total_phases: 7
   completed_phases: 5
   total_plans: 19
-  completed_plans: 17
+  completed_plans: 18
 ---
 
 # Project State: One Agent
@@ -24,14 +24,14 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Status
 
 **Phase:** 6
-**Last Action:** Completed 06-apps-feed-copilot Plan 03 — products_center tools, product_listing_recommend_tools, recommend service and router
-**Next Action:** Execute Phase 06 Plan 04 (apps-feed-copilot — agent assembly)
-**Last session:** 2026-03-26T14:00:00Z
-**Stopped at:** Completed 06-03-PLAN.md
+**Last Action:** Completed 06-apps-feed-copilot Plan 04 — Feed Copilot agent assembly (tools/__init__.py, agent.py, router.py, Gateway registration)
+**Next Action:** Phase 06 complete — proceed to Phase 07 (tests) or transition
+**Last session:** 2026-03-26T13:43:21Z
+**Stopped at:** Completed 06-04-PLAN.md
 
 ## Active Phase
 
-Phase 06-apps-feed-copilot — IN PROGRESS (3/?).
+Phase 06-apps-feed-copilot — IN PROGRESS (4/4).
 
 ## Phase History
 
@@ -54,6 +54,7 @@ Phase 06-apps-feed-copilot — IN PROGRESS (3/?).
 | 05-apps-gateway-http Plan 02 | Complete | 2026-03-26 |
 | 06-apps-feed-copilot Plan 01 | Complete | 2026-03-26 |
 | 06-apps-feed-copilot Plan 03 | Complete | 2026-03-26 |
+| 06-apps-feed-copilot Plan 04 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -112,3 +113,6 @@ Phase 06-apps-feed-copilot — IN PROGRESS (3/?).
 | 2026-03-26 | AigcClient fully renamed to LLMGatewayClient in product_listing_recommend_tools | Old client name removed from entire feed_copilot package; consistent with D-16 |
 | 2026-03-26 | jsonable_encoder removed from recommend_service; resp.model_dump() used instead | D-13 compliance: no FastAPI encoder in business logic; Pydantic model_dump() is sufficient |
 | 2026-03-26 | routers/__init__.py exports recommend_router eagerly for Plan 04 consumption | No circular imports; consistent with other package __init__.py eager import pattern |
+| 2026-03-26 | AIGC stub URL constructed in agent.py from DIFF_ENV_CONFIG[aigc][domain] — not in feed_copilot config | One-time model construction for CustomGemini, not a reusable constant; per D-11 |
+| 2026-03-26 | tools/__init__.py excludes display_followup_questions, search_help_articles, detect_jailbreak | These come from tools_common per D-18/D-19; agent.py imports them directly |
+| 2026-03-26 | router.py is a thin aggregator — no business logic, delegates to framework factory routers | Clean separation: agent.py assembles agent, router.py wires endpoints, gateway registers |
