@@ -23,4 +23,4 @@ fi
 
 set -x
 
-exec poetry run gunicorn apps.gateway.one_agent_gateway.main:app --config ./apps/gateway/one_agent_gateway/configs/gunicorn.py --log-config ./conf/logging.conf
+exec poetry run gunicorn gateway.main:app --config ./apps/gateway/configs/gunicorn.py --log-config ./conf/logging.conf
