@@ -24,10 +24,10 @@
 - [x] **CORE-05**: `schemas/request.py` — 通用请求模型（FeedbackRequest 等泛化版）
 - [x] **CORE-06**: `schemas/response.py` — 统一响应包络（Meta、StandardResponse、Error）
 - [x] **CORE-07**: `schemas/dataflow.py` — 内部数据流模型
-- [ ] **CORE-08**: `utils/context.py` — RequestContext（扩展 A2A 上下文字段）
+- [x] **CORE-08**: `utils/context.py` — RequestContext（扩展 A2A 上下文字段）
 - [x] **CORE-09**: `utils/` — log、cpu、io、header、gcs 工具函数（直接迁移）
-- [ ] **CORE-10**: `configs/config.py` — 核心基础环境变量（timeout、GCS、LLM Gateway URL）
-- [ ] **CORE-11**: `configs/config_center.py` — GCP 凭据加载（泛化）
+- [x] **CORE-10**: `configs/config.py` — 核心基础环境变量（timeout、GCS、LLM Gateway URL）
+- [x] **CORE-11**: `configs/config_center.py` — GCP 凭据加载（泛化）
 - [x] **CORE-12**: `pyproject.toml` — 最小依赖声明（httpx、pyyaml、google-cloud-storage）
 
 ### Agent Framework Package (packages/agent-framework/)
