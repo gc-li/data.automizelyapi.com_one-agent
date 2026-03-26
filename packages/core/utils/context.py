@@ -12,7 +12,13 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
-from core.constants.constant import USER_RESOURCE_CONTEXT_KEY
+from core.constants.constant import (
+    AM_LLM_SESSION_ID,
+    AM_LLM_USER_ID,
+    KEY_AUTHORIZATION,
+    KEY_CONTENT_TYPE,
+    USER_RESOURCE_CONTEXT_KEY,
+)
 from core.utils.log import LogUtil
 
 
@@ -209,6 +215,26 @@ def get_authorization() -> Optional[str]:
     context = get_request_context()
 
     return (context.authorization if context else None) or _env("AUTHORIZATION")
+
+
+def build_request_headers() -> Dict[str, str]:
+    """Build standard HTTP headers for internal API calls using the current RequestContext.
+
+    Intended for Sub Agent tool functions that call internal downstream services.
+    Propagates authorization, user identity, and session tracing headers automatically.
+
+    Returns:
+        Dict[str, str]: Headers dict with non-None values only.
+    """
+
+    headers = {
+        KEY_AUTHORIZATION: get_authorization(),
+        AM_LLM_USER_ID: get_user_id(),
+        AM_LLM_SESSION_ID: get_session_id(),
+        KEY_CONTENT_TYPE: "application/json",
+    }
+
+    return {k: v for k, v in headers.items() if v is not None}
 
 
 def parse_user_resource_from_context_items(context_items: list) -> UserResourceContext | None:
