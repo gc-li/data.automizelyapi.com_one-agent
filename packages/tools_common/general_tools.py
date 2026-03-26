@@ -101,7 +101,7 @@ def create_jailbreak_detector(agent_name: str) -> Callable[[CallbackContext, Llm
     """Create a jailbreak detector callback with a custom agent name in the rejection message.
 
     Args:
-        agent_name: Name to use in rejection message (e.g., "Feed Copilot").
+        agent_name: Name to use in rejection message (e.g., "the product assistant").
 
     Returns:
         A function compatible with ADK before_model_callback.
