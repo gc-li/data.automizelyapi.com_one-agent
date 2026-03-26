@@ -23,15 +23,16 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 
 ## Current Status
 
-**Phase:** 6 (Complete)
-**Last Action:** Phase 06 完成 — chat-only sub agent 组装，移除业务工具，使用 packages 能力
-**Next Action:** Plan Phase 07 (集成测试与 CI)
-**Last session:** 2026-03-26T14:35:04.265Z
-**Stopped at:** Phase 7 context gathered
+**Phase:** 7 (In Progress)
+**Last Action:** Phase 07-02 完成 — 7 pytest tests for agent_framework, gateway, and feed_copilot (all passing)
+**Next Action:** Phase 07-03 verification
+**Last session:** 2026-03-26T14:53:00Z
+**Stopped at:** Completed 07-02-PLAN.md
 
 ## Active Phase
 
 Phase 06-apps-feed-copilot — COMPLETE (2/2).
+Phase 07-ci — In Progress (1/3 plans complete).
 
 ## Phase History
 
@@ -55,6 +56,7 @@ Phase 06-apps-feed-copilot — COMPLETE (2/2).
 | 06-apps-feed-copilot Plan 01 | Complete | 2026-03-26 |
 | 06-apps-feed-copilot Plan 04 | Complete | 2026-03-26 |
 | 06-apps-feed-copilot | Complete | 2026-03-26 |
+| 07-ci Plan 02 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -113,3 +115,5 @@ Phase 06-apps-feed-copilot — COMPLETE (2/2).
 | 2026-03-26 | AigcClient fully renamed to LLMGatewayClient in product_listing_recommend_tools | Old client name removed from entire feed_copilot package; consistent with D-16 |
 | 2026-03-26 | jsonable_encoder removed from recommend_service; resp.model_dump() used instead | D-13 compliance: no FastAPI encoder in business logic; Pydantic model_dump() is sufficient |
 | 2026-03-26 | routers/__init__.py exports recommend_router eagerly for Plan 04 consumption | No circular imports; consistent with other package __init__.py eager import pattern |
+| 2026-03-26 | sys.modules pre-population blocks feed_copilot.agent ADK init before gateway.main import | MagicMock injected into sys.modules before importing gateway.main to prevent Langfuse/ADK init |
+| 2026-03-26 | test_feed_copilot.py uses router factory isolation with MagicMock agent | Bypasses feed_copilot.router entirely — directly tests route registration via factory functions |
