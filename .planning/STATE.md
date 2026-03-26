@@ -8,7 +8,7 @@ last_updated: "2026-03-26T13:22:53Z"
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 16
+  total_plans: 19
   completed_plans: 16
 ---
 

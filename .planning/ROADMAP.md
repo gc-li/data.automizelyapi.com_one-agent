@@ -133,5 +133,5 @@ Plans:
 | 3. packages/agent-framework ADK 框架层 | 3/3 | Complete   | 2026-03-26 |
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
-| 6. apps/feed-copilot Feed Copilot Sub Agent | 0/4 | Not started | - |
+| 6. apps/feed-copilot Feed Copilot Sub Agent | 0/4 | Planned    |  |
 | 7. 集成测试与 CI | 0/TBD | Not started | - |

@@ -75,12 +75,12 @@
 - [ ] **FC-08**: `tools/products_center_update_tools.py` — Products Center 写入工具
 - [ ] **FC-09**: `tools/feed_events_tools.py` — Feed Events 查询工具
 - [ ] **FC-10**: `tools/plan_tools.py` — Plan 管理工具
-- [ ] **FC-11**: `tools/base_query.py` + `tools/helpers.py` — 工具基类和数据转换工具
+- [x] **FC-11**: `tools/base_query.py` + `tools/helpers.py` — 工具基类和数据转换工具
 - [ ] **FC-12**: `services/recommend_service.py` — 属性推荐业务逻辑
-- [ ] **FC-13**: `configs/config.py` — Feed Copilot 专属配置（业务服务 URL、Feature Code）
-- [ ] **FC-14**: `configs/prompt.py` — Feed Copilot Agent Instruction 加载
-- [ ] **FC-15**: `prompts/agent_instruction.md` — Agent 系统 Prompt（Markdown，Langfuse fallback）
-- [ ] **FC-16**: `pyproject.toml` — 依赖 agent-framework、tools-common
+- [x] **FC-13**: `configs/config.py` — Feed Copilot 专属配置（业务服务 URL、Feature Code）
+- [x] **FC-14**: `configs/prompt.py` — Feed Copilot Agent Instruction 加载
+- [x] **FC-15**: `prompts/agent_instruction.md` — Agent 系统 Prompt（Markdown，Langfuse fallback）
+- [x] **FC-16**: `pyproject.toml` — 依赖 agent-framework、tools-common
 
 ### Integration & Testing
 
