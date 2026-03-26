@@ -1,0 +1,32 @@
+## Git ignore file
+.idea/
+.vscode/
+**/venv/
+**/runs/
+**/__pycache__/
+**/.pydevproject
+**/*.pyc
+**/*.pkl
+
+**/.settings/
+**/.factorypath
+**/.project
+
+**/target/
+**/test/
+**/*.iml
+**/.classpath
+**/*.class
+
+**/dataset/
+**/log/
+**/docs/
+**/output/
+**/data/
+
+**/.DS_Store
+**/*.log
+
+# Local environment secrets
+.env
+.env.adk

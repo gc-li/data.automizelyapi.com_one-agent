@@ -3,7 +3,7 @@ name = "one-agent-gateway"
 version = "0.1.0"
 description = "One Agent Gateway - public HTTP entry point"
 authors = ["Team Oolong <team-oolong@aftership.com>"]
-packages = [{ include = "one_agent_gateway" }]
+packages = [{ include = "gateway" }]
 
 [tool.poetry.dependencies]
 python = ">=3.11,<3.13"

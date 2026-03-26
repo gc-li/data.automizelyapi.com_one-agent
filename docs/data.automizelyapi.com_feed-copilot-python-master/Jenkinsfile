@@ -1,0 +1,28 @@
+#!/usr/bin/env groovy
+// Centralize Jenkins Pipelines configuration using Shared Libraries
+// https://github.com/AfterShip/deployment-jenkins-pipeline-library-ci-aftership-org
+@Library("jenkins-pipeline-library@automation") _
+entry {
+	isDryRun = false
+	flow = "python"
+	ci_only = true
+	configInfo = [
+	      deploymentGroup          : "aftership",
+	      appName                  : "data.automizelyapi.com_feed-copilot-python",
+	      gitRepoName              : "data.automizelyapi.com_feed-copilot-python.git",
+	      chartName                : "python-http",
+	      essentialDockerImage     : "python-essential",
+	      essentialTag             : "python-3.10",
+	      requireStaticAsset       : false,
+	      uploadAssetCredential    : "",
+	      domainType               : "automizelyapi.com",
+	      buildCommand             : "make jenkins-image",
+	      unitTest                 : "",
+	      integrationTest          : "",
+	      useEnvironmentVariable   : true,
+	      hasStagingEnvironment    : true,
+	      hasProductionEnvironment : true,
+	      useNPM                   : false,
+	      useHelmReleaseShortName  : true
+	    ]
+}

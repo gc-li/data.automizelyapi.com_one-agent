@@ -1,0 +1,21 @@
+gcs:
+  project: "aftership-production"
+  bucket: ""
+
+aigc:
+  domain: "http://llms.as-in.com"
+
+product_listings:
+  domain: "http://pltf-pd-product-listings.as-in.com"
+
+products_center:
+  domain: "http://pltf-pd-products-center.as-in.com"
+
+feed_service:
+  domain: "http://prod-feed.as-in.com"
+
+langfuse:
+  domain: "https://langfuse.automizely.org"
+
+dify:
+  domain: "http://data-ai-agents-api.as-in.com"

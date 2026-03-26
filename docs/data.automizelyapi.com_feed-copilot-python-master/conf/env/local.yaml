@@ -1,0 +1,21 @@
+gcs:
+  project: "aftership-test"
+  bucket: ""
+
+aigc:
+  domain: "http://llms.as-in.io"
+
+product_listings:
+  domain: "http://testing-incy-pltf-pd-product-listings.as-in.io"
+
+products_center:
+  domain: "http://testing-incy-pltf-pd-products-center.as-in.io"
+
+feed_service:
+  domain: "http://testing-incy-prod-feed.as-in.io"
+
+langfuse:
+  domain: "https://langfuse.automizely.me"
+
+dify:
+  domain: "http://data-ai-agents-api.as-in.io"

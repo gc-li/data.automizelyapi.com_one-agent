@@ -3,7 +3,7 @@ name = "one-agent-framework"
 version = "0.1.0"
 description = "One Agent Framework - ADK framework layer"
 authors = ["Team Oolong <team-oolong@aftership.com>"]
-packages = [{ include = "one_agent_framework" }]
+packages = [{ include = "agent_framework" }]
 
 [tool.poetry.dependencies]
 python = ">=3.11,<3.13"

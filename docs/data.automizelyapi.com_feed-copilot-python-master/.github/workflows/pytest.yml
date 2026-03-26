@@ -1,0 +1,82 @@
+name: Python Lint & Test
+
+on:
+  push:
+    branches:
+      - master
+      - staging
+      - testing/incy
+  pull_request:
+    branches:
+      - master
+      - staging
+      - testing/incy
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: [ "3.10.18" ]
+
+    steps:
+      - name: Configure git for private modules
+        env:
+          TOKEN: ${{ secrets.GIT_TOKEN }}
+        run: git config --global url."https://${TOKEN}:@github.com".insteadOf "ssh://git@github.com"
+
+      - uses: actions/checkout@v2
+
+      - name: Setup Python
+        id: setup-python
+        uses: actions/setup-python@v2
+        with:
+          python-version: "3.10.18"
+
+      - uses: actions/checkout@v2
+        with:
+          repository: aftership/automizely-actions
+          token: ${{ secrets.RESTRICTED_REPO_TOKEN }}
+          path: automizely-actions
+
+      - uses: ./automizely-actions/lang/python-poetry
+        name: Setup Poetry
+
+      - name: Cache Poetry
+        id: cached-poetry-dependencies
+        uses: actions/cache@v4
+        with:
+          # This path is specific to Ubuntu
+          path: |
+            ~/.cache
+          # Use lock file as cache key
+          key: ${{ runner.os }}-${{ matrix.python-version }}-poetry-${{ hashFiles('poetry.lock') }}-${{ hashFiles('.pre-commit-config.yaml') }}-${{ hashFiles('Makefile') }}
+
+      - name: Install dependencies
+        run: |
+          pip install poetry==1.8.5
+          poetry run pip install -U pip wheel
+          poetry run pip install setuptools==57.5.0
+          poetry env info
+        working-directory: ./app
+
+      - name: SonarQube Scan On PR
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: sonarsource/sonarqube-scan-action@v2
+        with:
+          projectBaseDir: .
+          args: >
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.sources=app
+            -Dsonar.projectKey=${{ github.event.repository.name }}
+            -Dsonar.pullrequest.provider=github
+            -Dsonar.pullrequest.github.repository=${{ github.repository }}
+            -Dsonar.pullrequest.key=${{ github.event.number }}
+            -Dsonar.pullrequest.branch=${{ github.head_ref }}
+            -Dsonar.pullrequest.base=${{ github.base_ref }}
+            -Dsonar.qualitygate.wait=true
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

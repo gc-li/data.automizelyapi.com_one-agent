@@ -4,11 +4,11 @@ version = "0.1.0"
 description = "One Agent - Multi-Agent Platform for Automizely"
 authors = ["Team Oolong <team-oolong@aftership.com>"]
 packages = [
-    { include = "one_agent_core", from = "packages/core" },
-    { include = "one_agent_framework", from = "packages/agent-framework" },
-    { include = "one_agent_tools_common", from = "packages/tools-common" },
-    { include = "one_agent_gateway", from = "apps/gateway" },
-    { include = "one_agent_feed_copilot", from = "apps/feed-copilot" },
+    { include = "core", from = "packages/core" },
+    { include = "agent_framework", from = "packages/agent-framework" },
+    { include = "tools_common", from = "packages/tools-common" },
+    { include = "gateway", from = "apps/gateway" },
+    { include = "feed_copilot", from = "apps/feed-copilot" },
 ]
 
 [[tool.poetry.source]]
@@ -67,7 +67,7 @@ select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
 ignore = ["E402"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["one_agent_core", "one_agent_framework", "one_agent_tools_common", "one_agent_gateway", "one_agent_feed_copilot"]
+known-first-party = ["core", "agent_framework", "tools_common", "gateway", "feed_copilot"]
 
 [tool.mypy]
 python_version = "3.11"
