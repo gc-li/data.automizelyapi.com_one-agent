@@ -8,7 +8,7 @@
 
 - [ ] **Phase 1: Monorepo 脚手架与开发工具链** - 建立完整目录结构、Poetry Workspace、pre-commit、Makefile、Dockerfile 和 conf/ 多环境配置
 - [x] **Phase 2: packages/core 共享基础设施** - 提取 HTTP 客户端、常量、异常、Schema、工具函数和核心配置到 packages/core/ (completed 2026-03-26)
-- [ ] **Phase 3: packages/agent-framework ADK 框架层** - 提取 Agent Factory、泛化 Chat Service、通用路由层和框架配置到 packages/agent-framework/
+- [x] **Phase 3: packages/agent-framework ADK 框架层** - 提取 Agent Factory、泛化 Chat Service、通用路由层和框架配置到 packages/agent-framework/ (completed 2026-03-26)
 - [ ] **Phase 4: packages/tools-common 通用工具** - 提取 Jailbreak 检测、Followup UI 工具和 RAG 知识库工具到 packages/tools-common/
 - [ ] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置）
 - [ ] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 迁移 Feed Copilot 业务工具、组装 Sub Agent、在 Gateway 注册路由
@@ -64,7 +64,7 @@ Plans:
 Plans:
 - [x] 03-01-PLAN.md — Framework configs, models, plugin, exception handler (foundation layer)
 - [x] 03-02-PLAN.md — Agent factory and generalized services (chat, session, feedback)
-- [ ] 03-03-PLAN.md — Router factory functions and package exports
+- [x] 03-03-PLAN.md — Router factory functions and package exports
 
 ### Phase 4: packages/tools-common 通用工具
 **Goal**: 提取所有 Sub Agent 可复用的通用工具到 packages/tools-common/，包含 Jailbreak 检测、UI Followup 工具和 RAG 知识库抽象
@@ -119,7 +119,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Monorepo 脚手架与开发工具链 | 3/3 | Complete | 2026-03-26 |
 | 2. packages/core 共享基础设施 | 5/5 | Complete   | 2026-03-26 |
-| 3. packages/agent-framework ADK 框架层 | 2/3 | In Progress|  |
+| 3. packages/agent-framework ADK 框架层 | 3/3 | Complete   | 2026-03-26 |
 | 4. packages/tools-common 通用工具 | 0/TBD | Not started | - |
 | 5. apps/gateway 公共 HTTP 入口 | 0/TBD | Not started | - |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 0/TBD | Not started | - |

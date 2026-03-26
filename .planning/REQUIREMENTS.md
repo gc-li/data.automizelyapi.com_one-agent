@@ -39,10 +39,10 @@
 - [x] **FWRK-05**: `services/chat_service.py` — 通用 Chat 流程（Header 校验 → 上下文注入 → ADK 调用 → SSE 流式响应）
 - [x] **FWRK-06**: `services/session_service.py` — 会话列表/事件查询（泛化）
 - [x] **FWRK-07**: `services/feedback_service.py` — 用户反馈评分与 Langfuse Trace 关联（泛化）
-- [ ] **FWRK-08**: `routers/chat_router.py` — 可复用 Chat 路由模板（路径参数化）
-- [ ] **FWRK-09**: `routers/session_router.py` — 会话路由（泛化路径）
-- [ ] **FWRK-10**: `routers/feedback_router.py` — 反馈路由（泛化路径）
-- [ ] **FWRK-11**: `routers/health_router.py` — 健康检查端点 `GET /v1/whoami`
+- [x] **FWRK-08**: `routers/chat_router.py` — 可复用 Chat 路由模板（路径参数化）
+- [x] **FWRK-09**: `routers/session_router.py` — 会话路由（泛化路径）
+- [x] **FWRK-10**: `routers/feedback_router.py` — 反馈路由（泛化路径）
+- [x] **FWRK-11**: `routers/health_router.py` — 健康检查端点 `GET /v1/whoami`
 - [x] **FWRK-12**: `configs/config.py` — 框架级配置（Langfuse、Session Service URL、Feature Flag Key）
 - [x] **FWRK-13**: `configs/langfuse.py` — Langfuse 客户端初始化
 - [x] **FWRK-14**: `configs/prompt_loader.py` — 泛化 Langfuse Prompt 加载器（按 agent_name 加载）

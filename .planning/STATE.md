@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Executing Phase 03
-stopped_at: Completed 03-packages-agent-framework-adk Plan 02 — agent_factory, ChatService, SessionService, FeedbackService
-last_updated: "2026-03-26T09:46:41Z"
+stopped_at: Completed 03-packages-agent-framework-adk Plan 03 — router factories and package exports (Phase 03 complete)
+last_updated: "2026-03-26T09:51:39Z"
 progress:
   total_phases: 7
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 11
-  completed_plans: 10
+  completed_plans: 11
 ---
 
 # Project State: One Agent
@@ -24,14 +24,14 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Status
 
 **Phase:** 3
-**Last Action:** Completed 03-packages-agent-framework-adk Plan 02 — agent_factory, ChatService, SessionService, FeedbackService
-**Next Action:** Phase 03 Plan 03 (routers — session and feedback FastAPI routers)
-**Last session:** 2026-03-26T09:46:41Z
-**Stopped at:** Completed 03-packages-agent-framework-adk Plan 02 — agent_factory, ChatService, SessionService, FeedbackService
+**Last Action:** Completed 03-packages-agent-framework-adk Plan 03 — router factories (create_chat_router, create_session_router, create_feedback_router, health_router) and package __init__.py public API exports
+**Next Action:** Phase 04 — packages-tools-common
+**Last session:** 2026-03-26T09:51:39Z
+**Stopped at:** Completed 03-packages-agent-framework-adk Plan 03 — router factories and package exports (Phase 03 complete)
 
 ## Active Phase
 
-Phase 03-packages-agent-framework-adk — Plan 02 complete (2/3).
+Phase 03-packages-agent-framework-adk — COMPLETE (3/3).
 
 ## Phase History
 
@@ -47,6 +47,7 @@ Phase 03-packages-agent-framework-adk — Plan 02 complete (2/3).
 | 02-packages-core Plan 05 | Complete | 2026-03-26 |
 | 03-packages-agent-framework-adk Plan 01 | Complete | 2026-03-26 |
 | 03-packages-agent-framework-adk Plan 02 | Complete | 2026-03-26 |
+| 03-packages-agent-framework-adk Plan 03 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -88,3 +89,6 @@ Phase 03-packages-agent-framework-adk — Plan 02 complete (2/3).
 | 2026-03-26 | create_adk_agent() lives in chat_service.py not agent_factory.py | Per D-03: App/ADKAgent assembly in service layer, not factory |
 | 2026-03-26 | _get_session_service() lazy singleton in chat_service, imported by session_service | Avoids circular import since session_service already imports ChatService |
 | 2026-03-26 | resp.model_dump() replaces fastapi.encoders.jsonable_encoder in session/feedback services | D-13 preserved — agent_framework services stay consistent with core no-FastAPI policy |
+| 2026-03-26 | Router factories use direct prefix in route path (not APIRouter prefix= kwarg) | Produces exact absolute paths like /feed-copilot/admin/v1/chat — consistent with old code |
+| 2026-03-26 | health_router is module-level singleton, not a factory | /v1/whoami is fixed — no parameterization needed |
+| 2026-03-26 | Package __init__.py uses direct eager imports (not lazy __getattr__) | No circular imports; all dependencies available in venv |
