@@ -11,7 +11,7 @@
 - [x] **Phase 3: packages/agent-framework ADK 框架层** - 提取 Agent Factory、泛化 Chat Service、通用路由层和框架配置到 packages/agent-framework/ (completed 2026-03-26)
 - [x] **Phase 4: packages/tools-common 通用工具** - 提取 Jailbreak 检测、Followup UI 工具和 RAG 知识库工具到 packages/tools-common/ (completed 2026-03-26)
 - [x] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置） (completed 2026-03-26)
-- [ ] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 迁移 Feed Copilot 业务工具、组装 Sub Agent、在 Gateway 注册路由
+- [x] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 使用 packages 能力组装 Chat Sub Agent（chat/session/feedback），在 Gateway 注册路由 (completed 2026-03-26)
 - [ ] **Phase 7: 集成测试与 CI** - 建立测试框架、单元测试、集成测试、GitHub Actions CI
 
 ## Phase Details
@@ -97,23 +97,19 @@ Plans:
 - [x] 05-02-PLAN.md — FastAPI main.py entry point and run_server.sh fix
 
 ### Phase 6: apps/feed-copilot Feed Copilot Sub Agent
-**Goal**: 将旧代码库 Feed Copilot 业务逻辑迁移为符合新架构的第一个 Sub Agent，API 路径向后兼容（/feed-copilot/admin/v1/*），并在 Gateway 注册
+**Goal**: 使用 packages 能力组装 Feed Copilot Chat Sub Agent，仅保留对话能力（chat、session、feedback），API 路径向后兼容（/feed-copilot/admin/v1/*），在 Gateway 注册
 **Depends on**: Phase 3, Phase 4, Phase 5
-**Requirements**: FC-01, FC-02, FC-03, FC-04, FC-05, FC-06, FC-07, FC-08, FC-09, FC-10, FC-11, FC-12, FC-13, FC-14, FC-15, FC-16
+**Requirements**: FC-01, FC-02, FC-03, FC-04, FC-05, FC-06
 **Success Criteria** (what must be TRUE):
   1. `POST /feed-copilot/admin/v1/chat` 携带合法 Headers 返回 AG-UI SSE 流式响应
   2. `GET /feed-copilot/admin/v1/sessions` 返回会话列表（HTTP 200）
   3. `POST /feed-copilot/admin/v1/feedback` 成功接受评分（HTTP 200）
-  4. Feed Copilot agent.py 使用 agent_factory.create_agent() 组装（grep `create_agent` 返回匹配）
+  4. Feed Copilot agent.py 使用 agent_factory.create_agent() 组装，工具仅来自 packages（display_followup_questions、search_knowledge_base）
   5. apps/feed-copilot/ 无对其他 apps/ 子模块的导入（架构约束验证）
-  6. Feed Copilot 所有业务工具（product_listing、products_center、feed_events、plan 等）在 agent.py 中注册
-**Plans**: 5 plans
+**Plans**: 2 plans
 Plans:
-- [x] 06-01-PLAN.md — Foundation: pyproject.toml, config, prompt, base_query, helpers
-- [x] 06-02-PLAN.md — Tools batch 1: product_listing, update, task, feed_events, plan
-- [x] 06-03-PLAN.md — Tools batch 2: recommend, products_center + recommend endpoint
+- [x] 06-01-PLAN.md — Foundation: pyproject.toml, configs, prompt
 - [x] 06-04-PLAN.md — Agent assembly, router aggregation, Gateway registration
-- [ ] 06-05-PLAN.md — Gap closure: register create_batch_edit_attributes_task in agent.py
 
 ### Phase 7: 集成测试与 CI
 **Goal**: 建立完整测试框架，覆盖 packages 单元测试和 apps 集成测试，配置 CI 工作流，`poetry run pytest tests/` 全部通过
@@ -124,6 +120,11 @@ Plans:
   2. `poetry run pytest tests/ --cov=packages --cov-report=term-missing` 覆盖率 ≥ 60%
   3. `.github/workflows/pytest.yml` 存在且在 push 时触发
   4. 测试结构镜像代码结构：tests/packages/ + tests/apps/
+**Plans**: 3 plans
+Plans:
+- [ ] 07-01-PLAN.md — Shared fixtures (conftest.py), core unit tests, tools-common unit tests
+- [ ] 07-02-PLAN.md — Agent-framework unit tests, gateway and feed-copilot integration tests
+- [ ] 07-03-PLAN.md — GitHub Actions CI workflow and coverage configuration
 
 ## Progress
 
@@ -134,5 +135,5 @@ Plans:
 | 3. packages/agent-framework ADK 框架层 | 3/3 | Complete   | 2026-03-26 |
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
-| 6. apps/feed-copilot Feed Copilot Sub Agent | 4/5 | In Progress|  |
-| 7. 集成测试与 CI | 0/TBD | Not started | - |
+| 6. apps/feed-copilot Feed Copilot Sub Agent | 2/2 | Complete   | 2026-03-26 |
+| 7. 集成测试与 CI | 0/3 | Planning | - |
