@@ -83,6 +83,23 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 asyncio_mode = "auto"
 
+[tool.coverage.run]
+source = ["packages"]
+omit = [
+    "packages/*/configs/*",
+    "packages/*/__init__.py",
+    "packages/agent_framework/configs/langfuse.py",
+]
+
+[tool.coverage.report]
+fail_under = 49
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "if TYPE_CHECKING:",
+]
+
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"

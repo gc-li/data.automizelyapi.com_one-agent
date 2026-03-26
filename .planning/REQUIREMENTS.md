@@ -89,7 +89,7 @@
 - [ ] **TEST-03**: `tests/packages/test_tools_common.py` — packages/tools-common 单元测试
 - [ ] **TEST-04**: `tests/apps/test_feed_copilot.py` — Feed Copilot 集成测试
 - [ ] **TEST-05**: `tests/apps/test_gateway.py` — Gateway 路由注册测试
-- [ ] **TEST-06**: `.github/workflows/pytest.yml` — CI 自动化测试工作流
+- [x] **TEST-06**: `.github/workflows/pytest.yml` — CI 自动化测试工作流
 
 ## v2 Requirements
 

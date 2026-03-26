@@ -122,8 +122,8 @@ Plans:
   4. 测试结构镜像代码结构：tests/packages/ + tests/apps/
 **Plans**: 3 plans
 Plans:
-- [ ] 07-01-PLAN.md — Shared fixtures (conftest.py), core unit tests, tools-common unit tests
-- [ ] 07-02-PLAN.md — Agent-framework unit tests, gateway and feed-copilot integration tests
+- [x] 07-01-PLAN.md — Shared fixtures (conftest.py), core unit tests, tools-common unit tests
+- [x] 07-02-PLAN.md — Agent-framework unit tests, gateway and feed-copilot integration tests
 - [ ] 07-03-PLAN.md — GitHub Actions CI workflow and coverage configuration
 
 ## Progress
@@ -136,4 +136,4 @@ Plans:
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 2/2 | Complete   | 2026-03-26 |
-| 7. 集成测试与 CI | 0/3 | Planning | - |
+| 7. 集成测试与 CI | 2/3 | In Progress|  |

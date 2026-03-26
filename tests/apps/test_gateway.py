@@ -14,6 +14,12 @@ def gateway_app():
     # Pre-populate sys.modules to block module-level initialization
     sys.modules.setdefault("feed_copilot.agent", MagicMock(adk_agent=mock_adk_agent))
 
+    # Also mock recommend_router to avoid module-level load_prompt() calls in tools
+    mock_recommend_router = MagicMock()
+    mock_recommend_router.router = MagicMock()
+    sys.modules.setdefault("feed_copilot.routers.recommend_router", mock_recommend_router)
+    sys.modules.setdefault("feed_copilot.routers", MagicMock(recommend_router=mock_recommend_router))
+
     # Now import gateway.main — feed_copilot.router will use the mocked agent
     # Remove any cached version of gateway.main so we get a fresh import
     for mod in list(sys.modules.keys()):
