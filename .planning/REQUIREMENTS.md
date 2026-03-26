@@ -1,0 +1,143 @@
+# Requirements: One Agent
+
+**Defined:** 2026-03-26
+**Core Value:** 各业务域 Sub Agent 能独立迭代，同时共享同一套基础设施，使平台可无限扩展且易于调试。
+
+## v1 Requirements
+
+### Monorepo Structure
+
+- [ ] **MONO-01**: 根级 `pyproject.toml` 声明 Poetry Workspace，包含所有 `apps/` 和 `packages/` 成员
+- [ ] **MONO-02**: 目录结构符合设计文档：`apps/`、`packages/`、`conf/`、`cmd/`、`tests/`、`data/`
+- [ ] **MONO-03**: pre-commit hooks 配置（ruff lint/format、mypy type check）
+- [ ] **MONO-04**: Makefile 提供常用命令（install、lint、test、run）
+- [ ] **MONO-05**: Dockerfile 支持容器化部署
+- [ ] **MONO-06**: `.gitignore` 覆盖 Python、Poetry、环境文件、IDE 文件
+- [ ] **MONO-07**: `conf/env/` 包含 local/testing/staging/production 环境配置模板
+
+### Core Package (packages/core/)
+
+- [ ] **CORE-01**: `clients/http_client.py` — 通用异步/同步 HTTP 客户端，含重试和超时
+- [ ] **CORE-02**: `clients/llm_gateway_client.py` — LLM Gateway API 客户端（从 aigc_client 迁移重命名）
+- [ ] **CORE-03**: `constants/` — 公共常量（Header Key、HTTP Code、Business Code）
+- [ ] **CORE-04**: `exceptions/` — 统一异常类（BusinessError、InternalError 及子类）
+- [ ] **CORE-05**: `schemas/request.py` — 通用请求模型（FeedbackRequest 等泛化版）
+- [ ] **CORE-06**: `schemas/response.py` — 统一响应包络（Meta、StandardResponse、Error）
+- [ ] **CORE-07**: `schemas/dataflow.py` — 内部数据流模型
+- [ ] **CORE-08**: `utils/context.py` — RequestContext（扩展 A2A 上下文字段）
+- [ ] **CORE-09**: `utils/` — log、cpu、io、header、gcs 工具函数（直接迁移）
+- [ ] **CORE-10**: `configs/config.py` — 核心基础环境变量（timeout、GCS、LLM Gateway URL）
+- [ ] **CORE-11**: `configs/config_center.py` — GCP 凭据加载（泛化）
+- [ ] **CORE-12**: `pyproject.toml` — 最小依赖声明（httpx、pyyaml、google-cloud-storage）
+
+### Agent Framework Package (packages/agent-framework/)
+
+- [ ] **FWRK-01**: `models/custom_gemini.py` — 自定义 Gemini 模型适配器（LLM Gateway 接入）
+- [ ] **FWRK-02**: `plugins/llm_cost_headers_plugin.py` — LLM 成本 Headers ADK 插件
+- [ ] **FWRK-03**: `handlers/agent_factory.py` — Agent 组装工厂（从 chat_handler 提取，移除 Feed 专属工具列表）
+- [ ] **FWRK-04**: `handlers/exception_handler.py` — FastAPI 路由异常处理（通用版）
+- [ ] **FWRK-05**: `services/chat_service.py` — 通用 Chat 流程（Header 校验 → 上下文注入 → ADK 调用 → SSE 流式响应）
+- [ ] **FWRK-06**: `services/session_service.py` — 会话列表/事件查询（泛化）
+- [ ] **FWRK-07**: `services/feedback_service.py` — 用户反馈评分与 Langfuse Trace 关联（泛化）
+- [ ] **FWRK-08**: `routers/chat_router.py` — 可复用 Chat 路由模板（路径参数化）
+- [ ] **FWRK-09**: `routers/session_router.py` — 会话路由（泛化路径）
+- [ ] **FWRK-10**: `routers/feedback_router.py` — 反馈路由（泛化路径）
+- [ ] **FWRK-11**: `routers/health_router.py` — 健康检查端点 `GET /v1/whoami`
+- [ ] **FWRK-12**: `configs/config.py` — 框架级配置（Langfuse、Session Service URL、Feature Flag Key）
+- [ ] **FWRK-13**: `configs/langfuse.py` — Langfuse 客户端初始化
+- [ ] **FWRK-14**: `configs/prompt_loader.py` — 泛化 Langfuse Prompt 加载器（按 agent_name 加载）
+- [ ] **FWRK-15**: `pyproject.toml` — 依赖 core、google-adk、ag-ui-protocol、langfuse
+
+### Tools Common Package (packages/tools-common/)
+
+- [ ] **TOOL-01**: `general_tools.py` — Jailbreak Detection（`detect_jailbreak` ADK before_model_callback）
+- [ ] **TOOL-02**: `ui_tools.py` — Followup 问题显示工具（`display_followup_questions`，从 general_tools 拆分）
+- [ ] **TOOL-03**: `knowledge_tools.py` — RAG 知识库检索工具（泛化 RAG 接口，支持多后端）
+- [ ] **TOOL-04**: `pyproject.toml` — 依赖 core package
+
+### Gateway Application (apps/gateway/)
+
+- [ ] **GW-01**: `main.py` — FastAPI 应用入口，注册所有 Sub Agent 路由
+- [ ] **GW-02**: `initialize.py` — 启动初始化（NewRelic、GCP Service Account 凭据写入）
+- [ ] **GW-03**: `middleware/` — 公共中间件（CORS、请求日志）
+- [ ] **GW-04**: `configs/gunicorn.py` — Gunicorn WSGI 服务器配置
+- [ ] **GW-05**: `pyproject.toml` — 依赖 agent-framework、FastAPI、uvicorn、gunicorn
+
+### Feed Copilot Sub Agent (apps/feed-copilot/)
+
+- [ ] **FC-01**: `agent.py` — ADK Agent 定义，使用 agent_factory 组装，注册所有 Feed 专属工具
+- [ ] **FC-02**: `router.py` — Feed Copilot 专属路由（/feed-copilot/admin/v1/chat 等）
+- [ ] **FC-03**: `tools/product_listing_tools.py` — 商品 Listing 查询工具（迁移自旧代码库）
+- [ ] **FC-04**: `tools/product_listing_update_tools.py` — 商品 Listing 更新工具
+- [ ] **FC-05**: `tools/product_listing_task_tools.py` — 批量任务管理工具
+- [ ] **FC-06**: `tools/product_listing_recommend_tools.py` — 属性推荐工具
+- [ ] **FC-07**: `tools/products_center_tools.py` — Products Center 查询工具
+- [ ] **FC-08**: `tools/products_center_update_tools.py` — Products Center 写入工具
+- [ ] **FC-09**: `tools/feed_events_tools.py` — Feed Events 查询工具
+- [ ] **FC-10**: `tools/plan_tools.py` — Plan 管理工具
+- [ ] **FC-11**: `tools/base_query.py` + `tools/helpers.py` — 工具基类和数据转换工具
+- [ ] **FC-12**: `services/recommend_service.py` — 属性推荐业务逻辑
+- [ ] **FC-13**: `configs/config.py` — Feed Copilot 专属配置（业务服务 URL、Feature Code）
+- [ ] **FC-14**: `configs/prompt.py` — Feed Copilot Agent Instruction 加载
+- [ ] **FC-15**: `prompts/agent_instruction.md` — Agent 系统 Prompt（Markdown，Langfuse fallback）
+- [ ] **FC-16**: `pyproject.toml` — 依赖 agent-framework、tools-common
+
+### Integration & Testing
+
+- [ ] **TEST-01**: `tests/packages/test_core.py` — packages/core 单元测试
+- [ ] **TEST-02**: `tests/packages/test_agent_framework.py` — packages/agent-framework 单元测试
+- [ ] **TEST-03**: `tests/packages/test_tools_common.py` — packages/tools-common 单元测试
+- [ ] **TEST-04**: `tests/apps/test_feed_copilot.py` — Feed Copilot 集成测试
+- [ ] **TEST-05**: `tests/apps/test_gateway.py` — Gateway 路由注册测试
+- [ ] **TEST-06**: `.github/workflows/pytest.yml` — CI 自动化测试工作流
+
+## v2 Requirements
+
+### Main Agent
+
+- **MAIN-01**: Main Agent 意图识别与 A2A 路由（分发到对应 Sub Agent）
+- **MAIN-02**: apps/gateway/ 集成 Main Agent 作为顶级路由入口
+- **MAIN-03**: `/one-agent/admin/v1/chat` 端点（通过 Main Agent 统一入口）
+
+### Additional Sub Agents
+
+- **SA-01**: apps/tracking-agent/ — Tracking 产品线 Sub Agent
+- **SA-02**: apps/returns-agent/ — Returns 产品线 Sub Agent
+- **SA-03**: apps/shipping-agent/ — Shipping 产品线 Sub Agent
+
+### Advanced Features
+
+- **ADV-01**: Code Sandbox 集成（隔离代码执行）
+- **ADV-02**: A2UI 协议支持（前端自定义组件渲染）
+- **ADV-03**: PGVector 直连（Memory / Hybrid Search）
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Main Agent 路由层 | 第一阶段验证架构可行性，Main Agent 逻辑独立规划 |
+| Tracking/Returns/Shipping Sub Agents | 仅在 apps/ 创建占位符目录，业务逻辑后续迭代 |
+| Kong API Gateway 配置 | 基础设施层，由运维团队管理 |
+| App Center CI/CD 流水线 | 基础设施层，由运维团队管理 |
+| 前端 CopilotKit 实现 | 本仓库仅负责后端 |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| MONO-01 ~ MONO-07 | Phase 1 | Pending |
+| CORE-01 ~ CORE-12 | Phase 2 | Pending |
+| FWRK-01 ~ FWRK-15 | Phase 3 | Pending |
+| TOOL-01 ~ TOOL-04 | Phase 4 | Pending |
+| GW-01 ~ GW-05 | Phase 5 | Pending |
+| FC-01 ~ FC-16 | Phase 6 | Pending |
+| TEST-01 ~ TEST-06 | Phase 7 | Pending |
+
+**Coverage:**
+- v1 requirements: 59 total
+- Mapped to phases: 59
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-03-26*
+*Last updated: 2026-03-26 after initial definition*
