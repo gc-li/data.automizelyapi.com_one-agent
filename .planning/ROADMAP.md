@@ -63,7 +63,7 @@ Plans:
 **Plans**: 3 plans
 Plans:
 - [x] 03-01-PLAN.md — Framework configs, models, plugin, exception handler (foundation layer)
-- [ ] 03-02-PLAN.md — Agent factory and generalized services (chat, session, feedback)
+- [x] 03-02-PLAN.md — Agent factory and generalized services (chat, session, feedback)
 - [ ] 03-03-PLAN.md — Router factory functions and package exports
 
 ### Phase 4: packages/tools-common 通用工具
@@ -119,7 +119,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Monorepo 脚手架与开发工具链 | 3/3 | Complete | 2026-03-26 |
 | 2. packages/core 共享基础设施 | 5/5 | Complete   | 2026-03-26 |
-| 3. packages/agent-framework ADK 框架层 | 1/3 | In Progress|  |
+| 3. packages/agent-framework ADK 框架层 | 2/3 | In Progress|  |
 | 4. packages/tools-common 通用工具 | 0/TBD | Not started | - |
 | 5. apps/gateway 公共 HTTP 入口 | 0/TBD | Not started | - |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 0/TBD | Not started | - |

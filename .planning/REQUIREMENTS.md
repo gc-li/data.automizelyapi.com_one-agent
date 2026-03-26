@@ -34,11 +34,11 @@
 
 - [x] **FWRK-01**: `models/custom_gemini.py` — 自定义 Gemini 模型适配器（LLM Gateway 接入）
 - [x] **FWRK-02**: `plugins/llm_cost_headers_plugin.py` — LLM 成本 Headers ADK 插件
-- [ ] **FWRK-03**: `handlers/agent_factory.py` — Agent 组装工厂（从 chat_handler 提取，移除 Feed 专属工具列表）
+- [x] **FWRK-03**: `handlers/agent_factory.py` — Agent 组装工厂（从 chat_handler 提取，移除 Feed 专属工具列表）
 - [x] **FWRK-04**: `handlers/exception_handler.py` — FastAPI 路由异常处理（通用版）
-- [ ] **FWRK-05**: `services/chat_service.py` — 通用 Chat 流程（Header 校验 → 上下文注入 → ADK 调用 → SSE 流式响应）
-- [ ] **FWRK-06**: `services/session_service.py` — 会话列表/事件查询（泛化）
-- [ ] **FWRK-07**: `services/feedback_service.py` — 用户反馈评分与 Langfuse Trace 关联（泛化）
+- [x] **FWRK-05**: `services/chat_service.py` — 通用 Chat 流程（Header 校验 → 上下文注入 → ADK 调用 → SSE 流式响应）
+- [x] **FWRK-06**: `services/session_service.py` — 会话列表/事件查询（泛化）
+- [x] **FWRK-07**: `services/feedback_service.py` — 用户反馈评分与 Langfuse Trace 关联（泛化）
 - [ ] **FWRK-08**: `routers/chat_router.py` — 可复用 Chat 路由模板（路径参数化）
 - [ ] **FWRK-09**: `routers/session_router.py` — 会话路由（泛化路径）
 - [ ] **FWRK-10**: `routers/feedback_router.py` — 反馈路由（泛化路径）
