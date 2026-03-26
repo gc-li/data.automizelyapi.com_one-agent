@@ -78,7 +78,7 @@ Plans:
   5. packages/tools-common/ 内无对 apps/ 的导入（单向依赖验证）
 **Plans**: 2 plans
 Plans:
-- [ ] 04-01-PLAN.md — Jailbreak detection, followup UI tool, pyproject.toml
+- [x] 04-01-PLAN.md — Jailbreak detection, followup UI tool, pyproject.toml
 - [ ] 04-02-PLAN.md — RAG knowledge tools and package exports
 
 ### Phase 5: apps/gateway 公共 HTTP 入口
