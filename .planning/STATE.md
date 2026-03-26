@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Executing Phase 02
-stopped_at: Completed 02-packages-core Plan 01 — constants, exceptions, schemas
-last_updated: "2026-03-26T09:37:00.000Z"
+stopped_at: Completed 02-packages-core Plan 02 — utils (log, io, cpu, header)
+last_updated: "2026-03-26T08:42:52.000Z"
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 7
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # Project State: One Agent
@@ -24,14 +24,14 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Status
 
 **Phase:** 2
-**Last Action:** Completed 02-packages-core Plan 01 — constants, exceptions, schemas
-**Next Action:** Begin Phase 02 Plan 02 (packages/core utils module)
-**Last session:** 2026-03-26T09:37:00.000Z
-**Stopped at:** Completed 02-packages-core Plan 01
+**Last Action:** Completed 02-packages-core Plan 02 — utils (log, io, cpu, header)
+**Next Action:** Begin Phase 02 Plan 03 (packages/core configs, context)
+**Last session:** 2026-03-26T08:42:52.000Z
+**Stopped at:** Completed 02-packages-core Plan 02
 
 ## Active Phase
 
-Phase 02-packages-core — Plan 01 complete (1/4).
+Phase 02-packages-core — Plan 02 complete (2/4).
 
 ## Phase History
 
@@ -41,6 +41,7 @@ Phase 02-packages-core — Plan 01 complete (1/4).
 | 01-monorepo Plan 02 | Complete | 2026-03-26 |
 | 01-monorepo Plan 03 | Complete | 2026-03-26 |
 | 02-packages-core Plan 01 | Complete | 2026-03-26 |
+| 02-packages-core Plan 02 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -68,3 +69,5 @@ Phase 02-packages-core — Plan 01 complete (1/4).
 | 2026-03-26 | USER_RESOURCE_CONTEXT_KEY placed in constants/constant.py | Breaks circular dependency that would occur if configs/config.py imports from core |
 | 2026-03-26 | schemas/dataflow.py deferred to Phase 3 | Requires FastAPI dependency — core must not depend on FastAPI (D-13) |
 | 2026-03-26 | Langfuse/Dify constants excluded from core | Business-specific; Langfuse → Phase 3, Dify → Phase 6 (D-20) |
+| 2026-03-26 | MIGRATE_AS_IS for all four utils — only import path prefix updated | constants -> core.constants.constant; no logic changes needed |
+| 2026-03-26 | PATH_LOG_CONFIG constant already resolves to monorepo root conf/logging.conf | No __file__-based override needed in log.py; constant.py DIR_BASE 4-level ascent handles it |
