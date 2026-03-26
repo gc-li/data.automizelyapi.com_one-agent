@@ -24,14 +24,14 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Status
 
 **Phase:** 7 (In Progress)
-**Last Action:** Phase 07-01 完成 — pytest fixtures and 9 unit tests for packages/core and packages/tools_common
-**Next Action:** Continue Phase 07 (07-02, 07-03)
+**Last Action:** Phase 07-01, 07-02 完成 — 16 pytest tests for packages/core, tools_common, agent_framework, gateway, feed_copilot (all passing)
+**Next Action:** Continue Phase 07 (07-03)
 **Last session:** 2026-03-26T14:53:00.000Z
-**Stopped at:** Completed 07-01-PLAN.md
+**Stopped at:** Completed 07-02-PLAN.md
 
 ## Active Phase
 
-Phase 07-ci — IN PROGRESS (1/3 plans complete).
+Phase 07-ci — IN PROGRESS (2/3 plans complete).
 
 ## Phase History
 
@@ -56,6 +56,7 @@ Phase 07-ci — IN PROGRESS (1/3 plans complete).
 | 06-apps-feed-copilot Plan 04 | Complete | 2026-03-26 |
 | 06-apps-feed-copilot | Complete | 2026-03-26 |
 | 07-ci Plan 01 | Complete | 2026-03-26 |
+| 07-ci Plan 02 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -116,3 +117,5 @@ Phase 07-ci — IN PROGRESS (1/3 plans complete).
 | 2026-03-26 | routers/__init__.py exports recommend_router eagerly for Plan 04 consumption | No circular imports; consistent with other package __init__.py eager import pattern |
 | 2026-03-26 | build_request_headers() added to context.py in worktree (Rule 3: missing function needed by tests) | Function existed in main repo but not in this worktree; added to unblock test_build_request_headers |
 | 2026-03-26 | yield fixture pattern in mock_request_context for automatic clear_request_context() teardown | Ensures context var is always cleaned up after each test |
+| 2026-03-26 | sys.modules pre-population blocks feed_copilot.agent ADK init before gateway.main import | MagicMock injected into sys.modules before importing gateway.main to prevent Langfuse/ADK init |
+| 2026-03-26 | test_feed_copilot.py uses router factory isolation with MagicMock agent | Bypasses feed_copilot.router entirely — directly tests route registration via factory functions |
