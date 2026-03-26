@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Executing Phase 01
-last_updated: "2026-03-26T07:47:00.000Z"
+last_updated: "2026-03-26T07:54:05Z"
 progress:
   total_phases: 7
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State: One Agent
@@ -22,15 +22,15 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 
 ## Current Status
 
-**Phase:** Phase 01 — monorepo
-**Last Action:** Completed 01-monorepo Plan 02 — conf/ config files, cmd/ scripts, Makefile, Dockerfile
-**Next Action:** Execute 01-monorepo Plan 03 (dev toolchain: pre-commit, ruff, mypy)
-**Last session:** 2026-03-26T07:47:35Z
-**Stopped at:** Completed 01-monorepo-02-PLAN.md
+**Phase:** Phase 01 — monorepo (COMPLETE)
+**Last Action:** Completed 01-monorepo Plan 03 — pre-commit hooks, poetry install validation
+**Next Action:** Begin Phase 02 (packages/core implementation)
+**Last session:** 2026-03-26T07:54:05Z
+**Stopped at:** Completed 01-monorepo-03-PLAN.md
 
 ## Active Phase
 
-Phase 01-monorepo — Plan 01 complete, Plan 02 complete, Plan 03 pending.
+Phase 01-monorepo — All 3 plans complete. Phase complete.
 
 ## Phase History
 
@@ -38,6 +38,7 @@ Phase 01-monorepo — Plan 01 complete, Plan 02 complete, Plan 03 pending.
 |-------|--------|-----------|
 | 01-monorepo Plan 01 | Complete | 2026-03-26 |
 | 01-monorepo Plan 02 | Complete | 2026-03-26 |
+| 01-monorepo Plan 03 | Complete | 2026-03-26 |
 
 ## Context for Next Session
 
@@ -60,3 +61,5 @@ Phase 01-monorepo — Plan 01 complete, Plan 02 complete, Plan 03 pending.
 | 2026-03-26 | /ENV/ anchored in .gitignore (not bare ENV/) | Prevents matching conf/env/ subdirectory on macOS case-insensitive filesystem |
 | 2026-03-26 | Dockerfile retains python-3.10 base image | Matches existing CI infrastructure; Python 3.11+ target is separate infrastructure concern |
 | 2026-03-26 | Conditional .env sourcing in shell scripts | Uses [ -f .env ] && . .env pattern to avoid failures on machines without .env file |
+| 2026-03-26 | ruff replaces isort+black+flake8 in pre-commit | Single tool for lint, import sort, and formatting in monorepo hooks |
+| 2026-03-26 | Placeholder sub-agent dirs use .gitkeep not __init__.py | Hyphenated dir names are invalid Python package names; __init__.py caused ruff N999 and mypy errors |

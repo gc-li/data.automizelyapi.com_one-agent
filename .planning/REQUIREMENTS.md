@@ -9,7 +9,7 @@
 
 - [x] **MONO-01**: 根级 `pyproject.toml` 声明 Poetry Workspace，包含所有 `apps/` 和 `packages/` 成员
 - [x] **MONO-02**: 目录结构符合设计文档：`apps/`、`packages/`、`conf/`、`cmd/`、`tests/`、`data/`
-- [ ] **MONO-03**: pre-commit hooks 配置（ruff lint/format、mypy type check）
+- [x] **MONO-03**: pre-commit hooks 配置（ruff lint/format、mypy type check）
 - [x] **MONO-04**: Makefile 提供常用命令（install、lint、test、run）
 - [x] **MONO-05**: Dockerfile 支持容器化部署
 - [x] **MONO-06**: `.gitignore` 覆盖 Python、Poetry、环境文件、IDE 文件

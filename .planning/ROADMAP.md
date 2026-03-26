@@ -30,7 +30,7 @@
 Plans:
 - [x] 01-01-PLAN.md — Directory structure, Poetry workspace, .gitignore
 - [x] 01-02-PLAN.md — Config files, scripts, Makefile, Dockerfile
-- [ ] 01-03-PLAN.md — Pre-commit hooks and poetry install validation
+- [x] 01-03-PLAN.md — Pre-commit hooks and poetry install validation
 
 ### Phase 2: packages/core 共享基础设施
 **Goal**: 提取并迁移所有共享基础设施模块到 packages/core/，建立无业务逻辑的纯基础设施层，可被所有 packages 和 apps 导入
