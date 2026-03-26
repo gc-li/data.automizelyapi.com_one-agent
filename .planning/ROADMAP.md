@@ -47,7 +47,7 @@ Plans:
 - [x] 02-01-PLAN.md — pyproject.toml update, constants, exceptions, schemas
 - [x] 02-02-PLAN.md — Utility modules (log, cpu, io, header)
 - [x] 02-03-PLAN.md — Config modules and remaining utils (context, gcs)
-- [ ] 02-04-PLAN.md — HTTP client, LLM Gateway client, package validation
+- [x] 02-04-PLAN.md — HTTP client, LLM Gateway client, package validation
 
 ### Phase 3: packages/agent-framework ADK 框架层
 **Goal**: 构建可复用的 ADK 框架层，提取 Agent 组装工厂、泛化 Chat 流程和通用路由，使每个 Sub Agent 只需调用 create_agent() 即可组装自己的 ADK agent
