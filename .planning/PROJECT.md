@@ -28,7 +28,7 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 - ✓ Python Monorepo 结构：`apps/` + `packages/` + Poetry Workspace — Validated in Phase 01: monorepo
 - ✓ pre-commit 代码质量工具链（ruff + mypy + pre-commit-hooks）— Validated in Phase 01: monorepo
 - ✓ conf/ 多环境配置（local/testing/staging/production）— Validated in Phase 01: monorepo
-- [ ] packages/core/：通用 HTTP 客户端、常量、异常、Schema、工具函数
+- ✓ packages/core/：通用 HTTP 客户端、常量、异常、Schema、工具函数 — Validated in Phase 02: packages-core
 - [ ] packages/agent-framework/：ADK 封装层（Agent Factory、Chat Service、Routers）
 - [ ] packages/tools-common/：跨 Agent 通用工具（Jailbreak、RAG）
 - [ ] apps/gateway/：公共 HTTP 入口（薄层），注册各 Sub Agent 路由
