@@ -123,7 +123,7 @@
 ### Agent 实现
 
 - [ ] **RET-02**: User can invoke ReturnsAgent — 继承 BaseAgent，覆写 get_instruction() 返回 Returns 业务 prompt，build() 返回有效 LlmAgent
-- [ ] **RET-03**: Returns prompt 文件存在于 conf/prompts/ 目录（YAML 格式，支持 Langfuse fallback）
+- [ ] **RET-03**: Returns prompt 文件存在于 apps/sub-agent-3/sub_agent_3/prompts/agent_instruction.md（Markdown 格式，与 feed_copilot 模式一致，支持 Langfuse fallback）
 
 ### Chat 接口
 

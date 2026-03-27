@@ -139,7 +139,7 @@ Plans:
   1. `poetry install` 在根目录成功解析 sub-agent-3 workspace 成员
   2. `from sub_agent_3.agent import ReturnsAgent` 导入成功，`ReturnsAgent` 是 `BaseAgent` 的子类
   3. `ReturnsAgent().build()` 返回有效 LlmAgent（不抛出异常）
-  4. `conf/prompts/` 下存在 Returns Agent 的 prompt 文件（YAML 格式），Langfuse 不可用时可回退读取
+  4. `apps/sub-agent-3/sub_agent_3/prompts/agent_instruction.md` 存在（Markdown 格式，与 feed_copilot 模式一致），Langfuse 不可用时可回退读取
   5. apps/sub-agent-3/ 无对其他 apps/ 子模块的导入（架构约束验证）
 **Plans**: 1 plan
 Plans:
