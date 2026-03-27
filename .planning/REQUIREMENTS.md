@@ -164,12 +164,17 @@
 | GW-01 ~ GW-05 | Phase 5 | Pending |
 | FC-01 ~ FC-16 | Phase 6 | Pending |
 | TEST-01 ~ TEST-06 | Phase 7 | Pending |
+| RET-01, RET-02, RET-03 | Phase 8 | Pending |
+| RET-04, RET-05 | Phase 9 | Pending |
+| RET-06, RET-07 | Phase 10 | Pending |
 
 **Coverage:**
 - v1 requirements: 59 total
 - Mapped to phases: 59
+- v1.1 requirements: 7 total (RET-01 ~ RET-07)
+- Mapped to phases: 7
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-26*
-*Last updated: 2026-03-27 — v1.1 requirements added (Returns Sub Agent Chat)*
+*Last updated: 2026-03-27 — v1.1 traceability added (Phases 8-10)*
