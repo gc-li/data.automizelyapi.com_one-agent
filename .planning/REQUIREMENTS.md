@@ -3,6 +3,17 @@
 **Defined:** 2026-03-26
 **Core Value:** 各业务域 Sub Agent 能独立迭代，同时共享同一套基础设施，使平台可无限扩展且易于调试。
 
+## v1.1 Requirements (Milestone: Chat Sub Agent)
+
+### Chat Sub Agent (apps/chat/)
+
+- [x] **CHAT-01**: apps/chat/ 目录结构完整（pyproject.toml、\_\_init\_\_.py、agent.py、configs/、tools/、routers/）
+- [x] **CHAT-02**: ChatAgent 继承 BaseAgent，覆写 `get_instruction()` 提供通用对话指令
+- [x] **CHAT-03**: ChatAgent `tools` 属性包含通用工具（display_followup_questions）
+- [ ] **CHAT-04**: Gateway 注册 `/chat/admin/v1/` 路由（chat、sessions、feedback）
+- [ ] **CHAT-05**: `POST /chat/admin/v1/chat` 返回 AG-UI SSE 流式响应
+- [ ] **CHAT-06**: 单元测试覆盖 ChatAgent 组装与路由注册逻辑
+
 ## v1 Requirements
 
 ### Monorepo Structure
