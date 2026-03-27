@@ -48,11 +48,13 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 - ✓ 架构约束执行：单向依赖（apps → packages）、Sub Agent 隔离、packages 无状态 — Validated in Phase 06
 - ✓ 测试框架（镜像 apps/ + packages/ 结构）— Validated in Phase 07: ci
 - ✓ Sub Agent 继承基类（BaseAgent）统一组装模式 — Validated quick-260327-fir: 各 Sub Agent 继承 `agent_framework.base_agent.BaseAgent`，通过 `build()` 统一组装，覆写 `get_instruction()` / `dynamic_instructions()` / `tools`
+- ✓ apps/sub-agent-3/（Returns Agent）作为 Poetry workspace 成员，ReturnsAgent 继承 BaseAgent — Validated in Phase 08: apps-sub-agent-3-returns-agent
 
 ### Out of Scope
 
 - Main Agent 路由层（意图识别 + A2A 分发）— 第一阶段仅实现 Gateway 直通 feed-copilot，Main Agent 后续单独规划
-- Tracking / Returns / Shipping Sub Agents — 仅占位符结构，业务逻辑后续迭代
+- Returns Agent 业务专属工具（退货状态查询等）— chat 接口先行，业务工具后续迭代
+- Tracking / Shipping Sub Agents — 仅占位符结构，业务逻辑后续迭代
 - Code Sandbox 集成 — 未来功能
 - PGVector 直接集成 — 当前通过 RAG 工具抽象层访问，不直连
 
@@ -105,4 +107,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-27 — Milestone v1.1 started (Returns Sub Agent Chat)*
+*Last updated: 2026-03-27 — Phase 08 complete (Returns Agent workspace scaffold + ReturnsAgent class)*
