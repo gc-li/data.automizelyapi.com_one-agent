@@ -138,8 +138,10 @@ Plans:
   3. `ChatAgent().tools` 包含 `display_followup_questions` 工具
   4. `POST /chat/admin/v1/chat` 携带合法 Headers 返回 AG-UI SSE 流式响应（HTTP 200，Content-Type: text/event-stream）
   5. apps/chat/ 无对其他 apps/ 子模块的导入（架构约束验证）
-**Plans**: TBD
-**UI hint**: yes
+**Plans**: 2 plans
+Plans:
+- [ ] 08-01-PLAN.md — Chat Sub Agent package: ChatAgent class, configs, router aggregation
+- [ ] 08-02-PLAN.md — Gateway registration, workspace config, architecture validation
 
 ### Phase 9: Chat Sub Agent 单元测试
 **Goal**: 为 ChatAgent 组装逻辑与路由注册编写单元测试，保证 Chat Sub Agent 的结构正确性可通过自动化验证
@@ -162,5 +164,5 @@ Plans:
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 2/2 | Complete   | 2026-03-26 |
 | 7. 集成测试与 CI | 2/3 | In Progress|  |
-| 8. apps/chat Chat Sub Agent 实现 | 0/TBD | Not started | - |
+| 8. apps/chat Chat Sub Agent 实现 | 0/2 | Planned | - |
 | 9. Chat Sub Agent 单元测试 | 0/TBD | Not started | - |
