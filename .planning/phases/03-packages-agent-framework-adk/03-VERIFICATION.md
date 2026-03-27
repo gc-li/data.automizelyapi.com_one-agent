@@ -174,3 +174,64 @@ No gaps. All 15 requirements verified. All 18 observable truths confirmed. All 6
 
 _Verified: 2026-03-26T10:30:00Z_
 _Verifier: Claude (gsd-verifier)_
+
+---
+
+## Post-Phase Evolution: BaseAgent (quick-260327-fir, 2026-03-27)
+
+`BaseAgent` 作为 quick task 追加到 `packages/agent_framework/base_agent.py`，不影响原有 Phase 03 验收结论。
+
+### 新增内容
+
+| Artifact | Provides | Status |
+|----------|----------|--------|
+| `base_agent.py` | `BaseAgent` 抽象基类 — `build()`, `_build_model()`, `get_instruction()` (abstract), `dynamic_instructions()` | ADDED |
+| `__init__.py` | `BaseAgent` 加入公开 API | UPDATED |
+
+### BaseAgent 设计
+
+```python
+class BaseAgent:
+    # 类级别默认值（子类可覆写）
+    name: str = ""
+    model_name: str = MODEL_GEMINI_2_5_FLASH
+    vendor: str = VENDOR_VERTEX_AI
+    tools: list = []
+    before_model_callback: list = []
+    plugins: list = []
+
+    def __init__(self):
+        self._aigc_stub_url = f"{DIFF_ENV_CONFIG['aigc']['domain']}/v1/stub/vendors/{self.vendor}"
+        self.root_agent = None
+        self.adk_agent = None
+
+    def build(self) -> tuple[LlmAgent, ADKAgent]:
+        """组装 root_agent + adk_agent，返回两者。"""
+
+    def get_instruction(self) -> str:
+        """子类必须覆写 — 返回 Agent 基础 Prompt。"""
+        raise NotImplementedError
+
+    def dynamic_instructions(self, ctx: ReadonlyContext) -> str:
+        """默认实现：直接返回 get_instruction()；子类可覆写注入上下文。"""
+```
+
+### FeedCopilotAgent 继承关系
+
+```python
+class FeedCopilotAgent(BaseAgent):
+    name = AGENT_NAME
+    before_model_callback = [detect_jailbreak]
+
+    @property
+    def tools(self): return [display_followup_questions, self._search_help_articles]
+
+    def get_instruction(self): return AGENT_INSTRUCTION
+    def dynamic_instructions(self, ctx): ...  # 注入 UserResource 上下文
+```
+
+模块级向后兼容：`_agent = FeedCopilotAgent(); root_agent, adk_agent = _agent.build()`
+
+### 测试覆盖
+
+8 个单元测试（`tests/packages/test_base_agent.py`），全部通过，无回归。

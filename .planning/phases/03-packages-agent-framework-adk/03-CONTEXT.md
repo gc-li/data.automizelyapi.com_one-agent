@@ -128,6 +128,7 @@
 - `apps/feed-copilot/` 将 import `from agent_framework.routers.chat_router import create_chat_router`
 - `apps/gateway/` 将 include Sub Agent 提供的 router（Phase 5）
 - `packages/tools-common/` 将依赖 `packages/core`，不依赖 `agent_framework`（Phase 4）
+- **[Post-phase, quick-260327-fir]** 新增 `agent_framework.base_agent.BaseAgent` — Sub Agent 继承此基类，调用 `build()` 完成组装，覆写 `get_instruction()` / `dynamic_instructions()` / `tools`；`FeedCopilotAgent(BaseAgent)` 已完成重构
 
 </code_context>
 
@@ -145,7 +146,7 @@
 ## Deferred Ideas
 
 - `schemas/dataflow.py` — 已在 Phase 2 完成，不需要重复处理
-- Sub Agent 扩展文档（新增 Sub Agent 操作指南）— Phase 7 或单独文档阶段
+- Sub Agent 扩展文档（新增 Sub Agent 操作指南）— 继承 BaseAgent 后，新 Sub Agent 只需覆写 3 个钩子，未来可补充操作指南
 - A2A context 字段扩展 — v2，Main Agent 规划时处理
 
 </deferred>

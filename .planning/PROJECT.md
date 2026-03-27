@@ -32,10 +32,10 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 - ✓ packages/agent-framework/：ADK 封装层（Agent Factory、Chat Service、Routers）— Validated in Phase 03: packages-agent-framework-adk
 - ✓ packages/tools-common/：跨 Agent 通用工具（Jailbreak、RAG）— Validated in Phase 04: packages-tools-common
 - ✓ apps/gateway/：公共 HTTP 入口（薄层），注册各 Sub Agent 路由 — Validated in Phase 05: apps-gateway-http
-- [ ] apps/feed-copilot/：Feed Copilot Sub Agent（迁移自旧代码库业务逻辑）
-- [ ] 架构约束执行：单向依赖（apps → packages）、Sub Agent 隔离、packages 无状态
-- [ ] 测试框架（镜像 apps/ + packages/ 结构）
-- [ ] Sub Agent 扩展文档（新增 Sub Agent 操作指南）
+- ✓ apps/feed-copilot/：Feed Copilot Sub Agent（迁移自旧代码库业务逻辑）— Validated in Phase 06: apps-feed-copilot
+- ✓ 架构约束执行：单向依赖（apps → packages）、Sub Agent 隔离、packages 无状态 — Validated in Phase 06
+- ✓ 测试框架（镜像 apps/ + packages/ 结构）— Validated in Phase 07: ci
+- ✓ Sub Agent 继承基类（BaseAgent）统一组装模式 — Validated quick-260327-fir: 各 Sub Agent 继承 `agent_framework.base_agent.BaseAgent`，通过 `build()` 统一组装，覆写 `get_instruction()` / `dynamic_instructions()` / `tools`
 
 ### Out of Scope
 
@@ -71,8 +71,9 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 | Python Monorepo with Poetry Workspace | 统一依赖管理、单向依赖约束、独立打包部署 | ✓ Validated Phase 01 — Poetry workspace works, all 5 members importable |
 | Gateway 作为薄层入口 | 不在 gateway 做业务逻辑，仅路由注册和中间件 | ✓ Validated Phase 05 — main.py contains only middleware + include_router, /v1/whoami returns 200 |
 | Agent Factory 模式 | 从 chat_handler 提取，让每个 Sub Agent 用统一方式组装 ADK agent | ✓ Validated Phase 03 — create_agent() factory in agent_framework.handlers.agent_factory |
-| Feed Copilot 业务工具下沉到 apps/feed-copilot/ | 严格隔离业务逻辑，不污染 packages | — Pending |
-| Config 拆分（core + sub-agent 各自持有） | packages 无状态原则，Sub Agent 自己管理业务 URL 配置 | — Pending |
+| BaseAgent 继承基类 | Sub Agent 通过继承 BaseAgent 消除组装样板代码（URL 构建、CustomGemini 创建、create_agent/create_adk_agent 调用）；只需覆写 get_instruction()、dynamic_instructions()、tools | ✓ Validated quick-260327-fir — BaseAgent in agent_framework.base_agent; FeedCopilotAgent subclasses it; 8 unit tests |
+| Feed Copilot 业务工具下沉到 apps/feed-copilot/ | 严格隔离业务逻辑，不污染 packages | ✓ Validated Phase 06 — feed_copilot.tools/configs hold business logic |
+| Config 拆分（core + sub-agent 各自持有） | packages 无状态原则，Sub Agent 自己管理业务 URL 配置 | ✓ Validated Phase 06 — feed_copilot.configs.config holds Dify/business URLs |
 
 ## Evolution
 
@@ -92,4 +93,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after Phase 03 (packages-agent-framework-adk) completion*
+*Last updated: 2026-03-27 after quick-260327-fir (BaseAgent class + FeedCopilotAgent refactor)*
