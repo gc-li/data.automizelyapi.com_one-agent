@@ -1,15 +1,15 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.1
-milestone_name: chat-sub-agent
+milestone: v1.0
+milestone_name: milestone
 status: Phase 08 In Progress
-stopped_at: Completed 08-01-PLAN.md
-last_updated: "2026-03-27T07:30:00Z"
+stopped_at: Completed 08-02-PLAN.md
+last_updated: "2026-03-27T07:40:14.214Z"
 progress:
-  total_phases: 8
+  total_phases: 9
   completed_phases: 7
   total_plans: 25
-  completed_plans: 22
+  completed_plans: 24
 ---
 
 # Project State: One Agent
@@ -23,15 +23,15 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 
 ## Current Status
 
-**Phase:** 8 (In Progress)
-**Last Action:** 08-01-PLAN.md complete — apps/chat package created with ChatAgent inheriting BaseAgent, router aggregation
-**Next Action:** Execute 08-02-PLAN.md (Gateway registration for chat Sub Agent)
-**Last session:** 2026-03-27T07:30:00Z
-**Stopped at:** Completed 08-01-PLAN.md
+**Phase:** 8 (Complete)
+**Last Action:** 08-02-PLAN.md complete — chat router registered in Gateway, /chat/admin/v1 routes available, architecture constraints verified
+**Next Action:** Phase 09 — Chat Sub Agent unit tests
+**Last session:** 2026-03-27T07:40:14.211Z
+**Stopped at:** Completed 08-02-PLAN.md
 
 ## Active Phase
 
-Phase 08-apps-chat-chat-sub-agent — In Progress (1/2 plans complete).
+Phase 08-apps-chat-chat-sub-agent — COMPLETE (2/2 plans complete).
 
 ## Phase History
 
@@ -59,6 +59,7 @@ Phase 08-apps-chat-chat-sub-agent — In Progress (1/2 plans complete).
 | 07-ci Plan 02 | Complete | 2026-03-26 |
 | 07-ci Plan 03 | Complete | 2026-03-26 |
 | 08-apps-chat-chat-sub-agent Plan 01 | Complete | 2026-03-27 |
+| 08-apps-chat-chat-sub-agent Plan 02 | Complete | 2026-03-27 |
 
 ## Context for Next Session
 
@@ -138,3 +139,4 @@ Phase 08-apps-chat-chat-sub-agent — In Progress (1/2 plans complete).
 | 2026-03-27 | ChatAgent.tools as class-level list (not @property) | No instance-created tools — display_followup_questions is a module-level function, unlike feed_copilot's search_knowledge_base |
 | 2026-03-27 | No dynamic_instructions override in ChatAgent | Static instruction sufficient for generic chat agent; no user resource context injection needed |
 | 2026-03-27 | No RAG/Dify config in apps/chat Phase 01 | Generic chat agent identity only; RAG deferred to future plans |
+| 2026-03-27 | chat_router imported alphabetically in gateway/main.py | Matches ruff isort convention; health_router → chat_router → feed_copilot_router |
