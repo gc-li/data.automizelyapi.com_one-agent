@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Phase 07 In Progress
-stopped_at: Completed 07-03-PLAN.md
-last_updated: "2026-03-27T03:19:26Z"
+status: Phase 08 In Progress
+stopped_at: Completed 08-01-PLAN.md
+last_updated: "2026-03-27T06:55:00Z"
 progress:
-  total_phases: 7
+  total_phases: 8
   completed_phases: 7
-  total_plans: 23
-  completed_plans: 21
+  total_plans: 24
+  completed_plans: 22
 ---
 
 # Project State: One Agent
@@ -23,15 +23,15 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 
 ## Current Status
 
-**Phase:** 7 (Complete)
-**Last Action:** Quick task 260327-fir 完成 — BaseAgent class created in agent_framework, FeedCopilotAgent refactored to subclass it
-**Next Action:** Phase 07 complete — all 3 plans done
-**Last session:** 2026-03-27T03:19:26Z
-**Stopped at:** Completed quick-260327-fir-PLAN.md
+**Phase:** 8 (In Progress)
+**Last Action:** Phase 08-01 完成 — ReturnsAgent (sub-agent-3) created, registered in Gateway and workspace
+**Next Action:** Phase 08 Plan 01 complete — returns_agent foundation done
+**Last session:** 2026-03-27T06:55:00Z
+**Stopped at:** Completed 08-01-PLAN.md
 
 ## Active Phase
 
-Phase 07-ci — COMPLETE (3/3 plans complete).
+Phase 08-apps-sub-agent-3-returns-agent — IN PROGRESS (1/1 plans complete).
 
 ## Phase History
 
@@ -58,6 +58,7 @@ Phase 07-ci — COMPLETE (3/3 plans complete).
 | 07-ci Plan 01 | Complete | 2026-03-26 |
 | 07-ci Plan 02 | Complete | 2026-03-26 |
 | 07-ci Plan 03 | Complete | 2026-03-26 |
+| 08-apps-sub-agent-3-returns-agent Plan 01 | Complete | 2026-03-27 |
 
 ## Context for Next Session
 
@@ -133,3 +134,4 @@ Phase 07-ci — COMPLETE (3/3 plans complete).
 | 2026-03-26 | test_gateway.py mocks feed_copilot.routers to prevent module-level load_prompt() calls | product_listing_recommend_tools.py calls load_prompt() at module level; raises NotImplementedError in local env |
 | 2026-03-27 | BaseAgent uses class-level attribute defaults; FeedCopilotAgent.tools as @property for instance-created search tool | tools cannot be a class-level list since _search_help_articles is created in __init__ |
 | 2026-03-27 | dynamic_instructions kept in FeedCopilotAgent (not get_instruction) — BaseAgent default is identity on get_instruction() | Subclasses enrich with context injection; get_instruction() returns static base instruction only |
+| 2026-03-27 | ReturnsAgent mirrors FeedCopilotAgent structure — same BaseAgent inheritance, Dify RAG + jailbreak tools | Returns agent foundational structure follows same pattern; Dify key will need its own env var when production workflow is created |

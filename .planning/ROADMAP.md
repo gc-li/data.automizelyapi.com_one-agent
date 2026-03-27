@@ -12,7 +12,8 @@
 - [x] **Phase 4: packages/tools-common 通用工具** - 提取 Jailbreak 检测、Followup UI 工具和 RAG 知识库工具到 packages/tools-common/ (completed 2026-03-26)
 - [x] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置） (completed 2026-03-26)
 - [x] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 使用 packages 能力组装 Chat Sub Agent（chat/session/feedback），在 Gateway 注册路由 (completed 2026-03-26)
-- [ ] **Phase 7: 集成测试与 CI** - 建立测试框架、单元测试、集成测试、GitHub Actions CI
+- [x] **Phase 7: 集成测试与 CI** - 建立测试框架、单元测试、集成测试、GitHub Actions CI (completed 2026-03-26)
+- [ ] **Phase 8: apps/sub-agent-3 Returns Sub Agent** - 创建 Returns Sub Agent，继承 BaseAgent，注册路由至 /returns-agent/admin/v1
 
 ## Phase Details
 
@@ -124,7 +125,21 @@ Plans:
 Plans:
 - [x] 07-01-PLAN.md — Shared fixtures (conftest.py), core unit tests, tools-common unit tests
 - [x] 07-02-PLAN.md — Agent-framework unit tests, gateway and feed-copilot integration tests
-- [ ] 07-03-PLAN.md — GitHub Actions CI workflow and coverage configuration
+- [x] 07-03-PLAN.md — GitHub Actions CI workflow and coverage configuration
+
+### Phase 8: apps/sub-agent-3 Returns Sub Agent
+**Goal**: 在 `apps/sub-agent-3/` 下创建 Returns Sub Agent，继承 BaseAgent，API 路径 `/returns-agent/admin/v1/*`，在 Gateway 注册
+**Depends on**: Phase 7 (BaseAgent validated in quick-260327-fir)
+**Requirements**: (none formally defined — follows same pattern as Phase 6)
+**Success Criteria** (what must be TRUE):
+  1. `returns_agent` package exists in `apps/sub-agent-3/` with complete structure
+  2. `ReturnsAgent` subclasses `BaseAgent` in `agent.py`
+  3. `apps/gateway/main.py` registers routes at `/returns-agent/admin/v1`
+  4. Root `pyproject.toml` workspace includes `returns_agent`
+  5. No cross-app imports (architecture constraint)
+**Plans**: 1 plan
+Plans:
+- [x] 08-01-PLAN.md — Returns Agent foundation: package structure, agent, router, gateway registration
 
 ## Progress
 
@@ -136,4 +151,5 @@ Plans:
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 2/2 | Complete   | 2026-03-26 |
-| 7. 集成测试与 CI | 2/3 | In Progress|  |
+| 7. 集成测试与 CI | 3/3 | Complete   | 2026-03-26 |
+| 8. apps/sub-agent-3 Returns Sub Agent | 1/1 | Complete   | 2026-03-27 |
