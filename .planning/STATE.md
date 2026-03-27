@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: milestone
 status: Phase 07 In Progress
 stopped_at: Completed 07-03-PLAN.md
-last_updated: "2026-03-26T15:25:00.000Z"
+last_updated: "2026-03-27T03:19:26Z"
 progress:
   total_phases: 7
   completed_phases: 7
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Current Status
 
 **Phase:** 7 (Complete)
-**Last Action:** Quick task 260326-wcj 完成 — feed_copilot stripped to chat-only (deleted product tools/services/routers, updated planning docs)
+**Last Action:** Quick task 260327-fir 完成 — BaseAgent class created in agent_framework, FeedCopilotAgent refactored to subclass it
 **Next Action:** Phase 07 complete — all 3 plans done
-**Last session:** 2026-03-26T15:17:27.575Z
-**Stopped at:** Completed 07-03-PLAN.md
+**Last session:** 2026-03-27T03:19:26Z
+**Stopped at:** Completed quick-260327-fir-PLAN.md
 
 ## Active Phase
 
@@ -73,6 +73,7 @@ Phase 07-ci — COMPLETE (3/3 plans complete).
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 260326-wcj | apps/feed_copilot 只保留聊天的功能，删除product 相关的业务逻辑，并同步更新 .planning/phase/06-apps-feed-copilot 下的内容 | 2026-03-26 | 3172f57 | [260326-wcj-apps-feed-copilot-product-planning-phase](./quick/260326-wcj-apps-feed-copilot-product-planning-phase/) |
+| 260327-fir | BaseAgent class in agent_framework encapsulating boilerplate; FeedCopilotAgent subclasses it; 8 new unit tests | 2026-03-27 | a1f48e2 | [260327-fir-packages-base-agent-agent-base-agent-fee](./quick/260327-fir-packages-base-agent-agent-base-agent-fee/) |
 
 ## Decisions Log
 
@@ -130,3 +131,5 @@ Phase 07-ci — COMPLETE (3/3 plans complete).
 | 2026-03-26 | feed_copilot/configs/config.py uses .get() for all DIFF_ENV_CONFIG accesses | Direct dict access raises KeyError in test/local environments without service URL config sections |
 | 2026-03-26 | RecommendAttributesRequestData added to core.schemas.request | Missing schema from Phase 06 migration; recommend_service.py imports it from core per old codebase pattern |
 | 2026-03-26 | test_gateway.py mocks feed_copilot.routers to prevent module-level load_prompt() calls | product_listing_recommend_tools.py calls load_prompt() at module level; raises NotImplementedError in local env |
+| 2026-03-27 | BaseAgent uses class-level attribute defaults; FeedCopilotAgent.tools as @property for instance-created search tool | tools cannot be a class-level list since _search_help_articles is created in __init__ |
+| 2026-03-27 | dynamic_instructions kept in FeedCopilotAgent (not get_instruction) — BaseAgent default is identity on get_instruction() | Subclasses enrich with context injection; get_instruction() returns static base instruction only |
