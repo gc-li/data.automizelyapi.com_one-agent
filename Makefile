@@ -50,7 +50,7 @@ run-adk:
 
 # Start FastAPI server in development mode (with reload)
 run-dev:
-	poetry run uvicorn apps.gateway.one_agent_gateway.main:app --host 127.0.0.1 --port 9080 --reload
+	poetry run uvicorn apps.gateway.main:app --host 127.0.0.1 --port 9080 --reload
 
 # Prepare for docker build
 docker-setup:

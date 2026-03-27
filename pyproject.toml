@@ -82,6 +82,9 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 asyncio_mode = "auto"
+markers = [
+    "integration: marks tests as integration tests that require real network and credentials (deselect with '-m not integration')",
+]
 
 [tool.coverage.run]
 source = ["packages"]
