@@ -46,6 +46,7 @@ One Agent 是一个面向商家（To B）的统一智能操作助手，Python �
 - ✓ 架构约束执行：单向依赖（apps → packages）、Sub Agent 隔离、packages 无状态 — Validated in Phase 06
 - ✓ 测试框架（镜像 apps/ + packages/ 结构）— Validated in Phase 07: ci
 - ✓ Sub Agent 继承基类（BaseAgent）统一组装模式 — Validated quick-260327-fir: 各 Sub Agent 继承 `agent_framework.base_agent.BaseAgent`，通过 `build()` 统一组装，覆写 `get_instruction()` / `dynamic_instructions()` / `tools`
+- ✓ apps/chat/：Chat Sub Agent（ChatAgent 继承 BaseAgent，Gateway 路由注册 /chat/admin/v1/*）— Validated in Phase 08: apps-chat-chat-sub-agent
 
 ### Out of Scope
 
@@ -103,4 +104,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-27 — Milestone v1.1 started (Chat Sub Agent)*
+*Last updated: 2026-03-27 — Phase 08 complete (Chat Sub Agent implemented)*
