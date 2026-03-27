@@ -2,11 +2,11 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Chat Sub Agent
-status: Defining requirements
+status: Roadmap ready
 stopped_at: —
 last_updated: "2026-03-27T00:00:00Z"
 progress:
-  total_phases: 0
+  total_phases: 2
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -19,18 +19,18 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** 各业务域 Sub Agent 能独立迭代，同时共享同一套基础设施，使平台可无限扩展且易于调试。
-**Current focus:** Phase 06 — apps-feed-copilot
+**Current focus:** Phase 08 — apps-chat
 
 ## Current Status
 
-**Phase:** Not started (defining requirements)
+**Phase:** Not started (roadmap ready, awaiting plan-phase)
 **Plan:** —
-**Status:** Defining requirements
-**Last activity:** 2026-03-27 — Milestone v1.1 started
+**Status:** Roadmap ready
+**Last activity:** 2026-03-27 — Milestone v1.1 roadmap created (Phase 8-9)
 
 ## Active Phase
 
-None — requirements phase.
+None — ready to plan Phase 8.
 
 ## Phase History
 
@@ -66,6 +66,8 @@ None — requirements phase.
 - 7 个阶段按依赖顺序执行：Scaffolding → core → agent-framework → tools-common → gateway → feed-copilot → tests
 - Phase 1-2 可直接开始，无外部依赖
 - Feed Copilot API 路径必须向后兼容：`/feed-copilot/admin/v1/*`
+- v1.1 新增 Phase 8（Chat Sub Agent 实现）和 Phase 9（Chat Sub Agent 单元测试）
+- Chat Sub Agent 模式与 Feed Copilot 完全一致：继承 BaseAgent，覆写 get_instruction()，在 Gateway 注册路由
 
 ### Quick Tasks Completed
 

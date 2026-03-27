@@ -143,12 +143,17 @@
 | GW-01 ~ GW-05 | Phase 5 | Pending |
 | FC-01 ~ FC-16 | Phase 6 | Pending |
 | TEST-01 ~ TEST-06 | Phase 7 | Pending |
+| CHAT-01 ~ CHAT-05 | Phase 8 | Pending |
+| CHAT-06 | Phase 9 | Pending |
 
 **Coverage:**
 - v1 requirements: 59 total
 - Mapped to phases: 59
 - Unmapped: 0 ✓
+- v1.1 requirements: 6 total (CHAT-01 ~ CHAT-06)
+- Mapped to phases: 6
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-26*
-*Last updated: 2026-03-27 after milestone v1.1 definition*
+*Last updated: 2026-03-27 — v1.1 traceability added (Phase 8-9)*
