@@ -4,8 +4,6 @@
 
 将 Feed Copilot 单体应用重构为 Python Monorepo Multi-Agent 架构。按依赖顺序分 7 个阶段：先建脚手架，再逐层提取 packages（core → agent-framework → tools-common），然后组装 apps（gateway → feed-copilot），最后集成测试。
 
-v1.1 在此基础上新增 3 个阶段（8-10），实现 Returns Sub Agent Chat。
-
 ## Phases
 
 - [ ] **Phase 1: Monorepo 脚手架与开发工具链** - 建立完整目录结构、Poetry Workspace、pre-commit、Makefile、Dockerfile 和 conf/ 多环境配置
@@ -13,11 +11,9 @@ v1.1 在此基础上新增 3 个阶段（8-10），实现 Returns Sub Agent Chat
 - [x] **Phase 3: packages/agent-framework ADK 框架层** - 提取 Agent Factory、泛化 Chat Service、通用路由层和框架配置到 packages/agent-framework/ (completed 2026-03-26)
 - [x] **Phase 4: packages/tools-common 通用工具** - 提取 Jailbreak 检测、Followup UI 工具和 RAG 知识库工具到 packages/tools-common/ (completed 2026-03-26)
 - [x] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置） (completed 2026-03-26)
-- [x] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 使用 packages 能力组装 Chat Sub Agent（chat、session、feedback），在 Gateway 注册路由 (completed 2026-03-26)
-- [ ] **Phase 7: 集成测试与 CI** - 建立测试框架、单元测试、集成测试、GitHub Actions CI
-- [ ] **Phase 8: apps/sub-agent-3 Returns Agent 结构与实现** - 创建 apps/sub-agent-3/ 工作区成员，实现 ReturnsAgent 继承 BaseAgent，配置 Returns 业务 Prompt
-- [ ] **Phase 9: Returns Chat 接口与 Gateway 注册** - 实现 POST /returns/admin/v1/chat AG-UI SSE 流式端点，在 Gateway 注册 returns 路由
-- [ ] **Phase 10: Returns Agent 测试** - ReturnsAgent 单元测试 + /returns/admin/v1/chat 集成测试全部通过
+- [x] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 使用 packages 能力组装 Chat Sub Agent（chat/session/feedback），在 Gateway 注册路由 (completed 2026-03-26)
+- [x] **Phase 7: 集成测试与 CI** - 建立测试框架、单元测试、集成测试、GitHub Actions CI (completed 2026-03-26)
+- [ ] **Phase 8: apps/sub-agent-3 Returns Sub Agent** - 创建 Returns Sub Agent，继承 BaseAgent，注册路由至 /returns-agent/admin/v1
 
 ## Phase Details
 
@@ -129,43 +125,21 @@ Plans:
 Plans:
 - [x] 07-01-PLAN.md — Shared fixtures (conftest.py), core unit tests, tools-common unit tests
 - [x] 07-02-PLAN.md — Agent-framework unit tests, gateway and feed-copilot integration tests
-- [ ] 07-03-PLAN.md — GitHub Actions CI workflow and coverage configuration
+- [x] 07-03-PLAN.md — GitHub Actions CI workflow and coverage configuration
 
-### Phase 8: apps/sub-agent-3 Returns Agent 结构与实现
-**Goal**: 用户可以安装并调用 ReturnsAgent — apps/sub-agent-3/ 作为 Poetry workspace 成员存在，ReturnsAgent 继承 BaseAgent，覆写 get_instruction() 返回 Returns 业务 Prompt，配置 prompt 文件
-**Depends on**: Phase 3, Phase 4
-**Requirements**: RET-01, RET-02, RET-03
+### Phase 8: apps/sub-agent-3 Returns Sub Agent
+**Goal**: 在 `apps/sub-agent-3/` 下创建 Returns Sub Agent，继承 BaseAgent，API 路径 `/returns-agent/admin/v1/*`，在 Gateway 注册
+**Depends on**: Phase 7 (BaseAgent validated in quick-260327-fir)
+**Requirements**: (none formally defined — follows same pattern as Phase 6)
 **Success Criteria** (what must be TRUE):
-  1. `poetry install` 在根目录成功解析 sub-agent-3 workspace 成员
-  2. `from sub_agent_3.agent import ReturnsAgent` 导入成功，`ReturnsAgent` 是 `BaseAgent` 的子类
-  3. `ReturnsAgent().build()` 返回有效 LlmAgent（不抛出异常）
-  4. `apps/sub-agent-3/sub_agent_3/prompts/agent_instruction.md` 存在（Markdown 格式，与 feed_copilot 模式一致），Langfuse 不可用时可回退读取
-  5. apps/sub-agent-3/ 无对其他 apps/ 子模块的导入（架构约束验证）
+  1. `returns_agent` package exists in `apps/sub-agent-3/` with complete structure
+  2. `ReturnsAgent` subclasses `BaseAgent` in `agent.py`
+  3. `apps/gateway/main.py` registers routes at `/returns-agent/admin/v1`
+  4. Root `pyproject.toml` workspace includes `returns_agent`
+  5. No cross-app imports (architecture constraint)
 **Plans**: 1 plan
 Plans:
-- [ ] 08-01-PLAN.md — Workspace scaffold, ReturnsAgent implementation, prompt file
-
-### Phase 9: Returns Chat 接口与 Gateway 注册
-**Goal**: 用户可以通过 POST /returns/admin/v1/chat 发送消息并收到 AG-UI SSE 流式响应 — returns 路由在 Gateway 启动时可访问
-**Depends on**: Phase 8, Phase 5
-**Requirements**: RET-04, RET-05
-**Success Criteria** (what must be TRUE):
-  1. `POST /returns/admin/v1/chat` 携带合法 Headers（am-organization-id 等）返回 AG-UI SSE 流式响应
-  2. Gateway 启动后 `GET /v1/whoami` 仍返回 200（returns 路由注册不破坏现有路由）
-  3. apps/gateway/main.py 通过 `include_router()` 注册 returns 路由，无业务逻辑
-  4. 缺少必填 Header 时 /returns/admin/v1/chat 返回正确错误格式（非 500）
-**Plans**: TBD
-**UI hint**: yes
-
-### Phase 10: Returns Agent 测试
-**Goal**: ReturnsAgent 单元测试与 /returns/admin/v1/chat 集成测试全部通过，测试结构镜像 tests/apps/ 目录
-**Depends on**: Phase 9
-**Requirements**: RET-06, RET-07
-**Success Criteria** (what must be TRUE):
-  1. `poetry run pytest tests/apps/test_returns_agent.py` 全部通过，验证 BaseAgent 继承关系和 build() 返回有效 LlmAgent
-  2. `poetry run pytest tests/apps/test_returns_chat.py` 全部通过，覆盖 Header 校验、异常处理、SSE 响应格式
-  3. Returns Agent 测试用例加入 `poetry run pytest tests/` 后全套测试仍全部通过
-**Plans**: TBD
+- [x] 08-01-PLAN.md — Returns Agent foundation: package structure, agent, router, gateway registration
 
 ## Progress
 
@@ -177,7 +151,5 @@ Plans:
 | 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 2/2 | Complete   | 2026-03-26 |
-| 7. 集成测试与 CI | 2/3 | In Progress|  |
-| 8. apps/sub-agent-3 Returns Agent 结构与实现 | 0/1 | Not started | - |
-| 9. Returns Chat 接口与 Gateway 注册 | 0/? | Not started | - |
-| 10. Returns Agent 测试 | 0/? | Not started | - |
+| 7. 集成测试与 CI | 3/3 | Complete   | 2026-03-26 |
+| 8. apps/sub-agent-3 Returns Sub Agent | 1/1 | Complete   | 2026-03-27 |

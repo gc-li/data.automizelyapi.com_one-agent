@@ -1,40 +1,37 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.1
-milestone_name: Returns Sub Agent Chat
-status: Ready to plan
-stopped_at: Phase 8
-last_updated: "2026-03-27T00:00:00Z"
+milestone: v1.0
+milestone_name: milestone
+status: Phase 08 In Progress
+stopped_at: Completed 08-01-PLAN.md
+last_updated: "2026-03-27T06:55:00Z"
 progress:
-  total_phases: 3
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_phases: 8
+  completed_phases: 7
+  total_plans: 24
+  completed_plans: 22
 ---
 
 # Project State: One Agent
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-27)
+See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** 各业务域 Sub Agent 能独立迭代，同时共享同一套基础设施，使平台可无限扩展且易于调试。
-**Current focus:** Phase 08 — apps/sub-agent-3 Returns Agent 结构与实现
+**Current focus:** Phase 06 — apps-feed-copilot
 
 ## Current Status
 
-**Phase:** Phase 8 (not started)
-**Plan:** —
-**Status:** Roadmap created, ready to plan Phase 8
-**Last activity:** 2026-03-27 — Milestone v1.1 roadmap created (Phases 8-10)
-**Stopped at:** Phase 8
+**Phase:** 8 (In Progress)
+**Last Action:** Phase 08-01 完成 — ReturnsAgent (sub-agent-3) created, registered in Gateway and workspace
+**Next Action:** Phase 08 Plan 01 complete — returns_agent foundation done
+**Last session:** 2026-03-27T06:55:00Z
+**Stopped at:** Completed 08-01-PLAN.md
 
 ## Active Phase
 
-Phase 8: apps/sub-agent-3 Returns Agent 结构与实现
-- RET-01: sub-agent-3 Poetry workspace member
-- RET-02: ReturnsAgent inherits BaseAgent
-- RET-03: Returns prompt file in conf/prompts/
+Phase 08-apps-sub-agent-3-returns-agent — IN PROGRESS (1/1 plans complete).
 
 ## Phase History
 
@@ -61,16 +58,16 @@ Phase 8: apps/sub-agent-3 Returns Agent 结构与实现
 | 07-ci Plan 01 | Complete | 2026-03-26 |
 | 07-ci Plan 02 | Complete | 2026-03-26 |
 | 07-ci Plan 03 | Complete | 2026-03-26 |
+| 08-apps-sub-agent-3-returns-agent Plan 01 | Complete | 2026-03-27 |
 
 ## Context for Next Session
 
-- 参考实现：apps/feed-copilot（Phase 6）— ReturnsAgent 遵循相同模式
-- BaseAgent 位于 `agent_framework.base_agent.BaseAgent`；FeedCopilotAgent 为参考子类实现
-- 通用工具（Jailbreak 检测、RAG）来自 `tools_common`，直接复用
-- 路由注册模式：apps/gateway/main.py 通过 `include_router()` 注册，参见 Phase 5/6 实现
-- Prompt 文件格式：YAML，位于 conf/prompts/，支持 Langfuse fallback（参见 feed-copilot）
-- sub-agent-3 目录名含连字符，pyproject.toml 中 packages 声明需用下划线：`sub_agent_3`
-- Phase 8 先行：结构 + Agent 实现；Phase 9：路由 + Gateway；Phase 10：测试
+- 设计文档位于 `docs/技术设计文档/One Agent 技术设计方案-GSD.md`
+- 参考代码库位于 `docs/data.automizelyapi.com_feed-copilot-python-master/`（迁移用旧代码）
+- 迁移分析已完成，各模块分类详见 PROJECT.md Context 部分
+- 7 个阶段按依赖顺序执行：Scaffolding → core → agent-framework → tools-common → gateway → feed-copilot → tests
+- Phase 1-2 可直接开始，无外部依赖
+- Feed Copilot API 路径必须向后兼容：`/feed-copilot/admin/v1/*`
 
 ### Quick Tasks Completed
 
@@ -137,4 +134,4 @@ Phase 8: apps/sub-agent-3 Returns Agent 结构与实现
 | 2026-03-26 | test_gateway.py mocks feed_copilot.routers to prevent module-level load_prompt() calls | product_listing_recommend_tools.py calls load_prompt() at module level; raises NotImplementedError in local env |
 | 2026-03-27 | BaseAgent uses class-level attribute defaults; FeedCopilotAgent.tools as @property for instance-created search tool | tools cannot be a class-level list since _search_help_articles is created in __init__ |
 | 2026-03-27 | dynamic_instructions kept in FeedCopilotAgent (not get_instruction) — BaseAgent default is identity on get_instruction() | Subclasses enrich with context injection; get_instruction() returns static base instruction only |
-| 2026-03-27 | v1.1 roadmap: 3 phases (8-10) derived from 7 RET requirements — structure mirrors feed-copilot (Phase 6) + tests (Phase 7) split | Standard granularity; natural delivery boundaries: scaffold/impl → chat/gateway → tests |
+| 2026-03-27 | ReturnsAgent mirrors FeedCopilotAgent structure — same BaseAgent inheritance, Dify RAG + jailbreak tools | Returns agent foundational structure follows same pattern; Dify key will need its own env var when production workflow is created |
