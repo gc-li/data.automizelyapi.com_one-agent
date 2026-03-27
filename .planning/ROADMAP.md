@@ -7,11 +7,11 @@
 ## Phases
 
 - [ ] **Phase 1: Monorepo 脚手架与开发工具链** - 建立完整目录结构、Poetry Workspace、pre-commit、Makefile、Dockerfile 和 conf/ 多环境配置
-- [x] **Phase 2: packages/core 共享基础设施** - 提取 HTTP 客户端、常量、异常、Schema、工具函数和核心配置到 packages/core/ (completed 2026-03-26)
-- [x] **Phase 3: packages/agent-framework ADK 框架层** - 提取 Agent Factory、泛化 Chat Service、通用路由层和框架配置到 packages/agent-framework/ (completed 2026-03-26)
-- [x] **Phase 4: packages/tools-common 通用工具** - 提取 Jailbreak 检测、Followup UI 工具和 RAG 知识库工具到 packages/tools-common/ (completed 2026-03-26)
-- [x] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置） (completed 2026-03-26)
-- [x] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 使用 packages 能力组装 Chat Sub Agent（chat/session/feedback），在 Gateway 注册路由 (completed 2026-03-26)
+- [x] **Phase 2: packages/core 共享基础设施** - 提取 HTTP 客户端、常量、异常、Schema、工具函数和核心配置到 packages/core/ (completed 2009-03-26)
+- [x] **Phase 3: packages/agent-framework ADK 框架层** - 提取 Agent Factory、泛化 Chat Service、通用路由层和框架配置到 packages/agent-framework/ (completed 2009-03-26)
+- [x] **Phase 4: packages/tools-common 通用工具** - 提取 Jailbreak 检测、Followup UI 工具和 RAG 知识库工具到 packages/tools-common/ (completed 2009-03-26)
+- [x] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置） (completed 2009-03-26)
+- [x] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 使用 packages 能力组装 Chat Sub Agent（chat/session/feedback），在 Gateway 注册路由 (completed 2009-03-26)
 - [ ] **Phase 7: 集成测试与 CI** - 建立测试框架、单元测试、集成测试、GitHub Actions CI
 
 ## Phase Details
@@ -140,27 +140,3 @@ Plans:
 Plans:
 - [x] 08-01-PLAN.md — Chat Sub Agent package: ChatAgent class, configs, router aggregation
 - [x] 08-02-PLAN.md — Gateway registration, workspace config, architecture validation
-
-### Phase 9: Chat Sub Agent 单元测试
-**Goal**: 为 ChatAgent 组装逻辑与路由注册编写单元测试，保证 Chat Sub Agent 的结构正确性可通过自动化验证
-**Depends on**: Phase 8
-**Requirements**: CHAT-06
-**Success Criteria** (what must be TRUE):
-  1. `tests/apps/test_chat.py` 存在，`poetry run pytest tests/apps/test_chat.py` 全部通过
-  2. ChatAgent 继承关系验证：`issubclass(ChatAgent, BaseAgent)` 为 True
-  3. 路由注册测试：Gateway TestClient 对 `/chat/admin/v1/` 路径的请求返回可预期的状态码（非 404）
-**Plans**: TBD
-
-## Progress
-
-| Phase | Plans Complete | Status | Completed |
-|-------|----------------|--------|-----------|
-| 1. Monorepo 脚手架与开发工具链 | 3/3 | Complete | 2026-03-26 |
-| 2. packages/core 共享基础设施 | 5/5 | Complete   | 2026-03-26 |
-| 3. packages/agent-framework ADK 框架层 | 3/3 | Complete   | 2026-03-26 |
-| 4. packages/tools-common 通用工具 | 2/2 | Complete   | 2026-03-26 |
-| 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
-| 6. apps/feed-copilot Feed Copilot Sub Agent | 2/2 | Complete   | 2026-03-26 |
-| 7. 集成测试与 CI | 2/3 | In Progress|  |
-| 8. apps/chat Chat Sub Agent 实现 | 2/2 | Complete   | 2026-03-27 |
-| 9. Chat Sub Agent 单元测试 | 0/TBD | Not started | - |
