@@ -4,6 +4,18 @@
 
 One Agent 是一个面向商家（To B）的统一智能操作助手，Python 后端 Monorepo。基于 Multi-Agent 架构（Google ADK），通过 AG-UI 协议（SSE 流式）与 CopilotKit 前端通信，覆盖 Tracking、Returns、Shipping 等售后产品线的自然语言交互场景。本项目从单体 Feed Copilot 架构重构而来，将基础设施下沉到 `packages/`，业务逻辑上浮到 `apps/`，实现各 Sub Agent 独立迭代。
 
+## Current Milestone: v1.1 Returns Sub Agent Chat
+
+**Goal:** 在 apps/ 中实现 sub-agent-3（Returns Agent），继承 BaseAgent，提供 Chat SSE 流式接口，并在 Gateway 注册路由
+
+**Target features:**
+- apps/sub-agent-3/ 目录结构（Poetry workspace 成员）
+- ReturnsAgent 继承 BaseAgent，覆写 get_instruction() / tools
+- POST /returns/admin/v1/chat — AG-UI SSE 流式响应
+- 在 Gateway 注册 returns 路由
+- 通用工具集成（Jailbreak 检测、RAG 知识库 from tools-common）
+- 测试覆盖
+
 ## Core Value
 
 各业务域 Sub Agent（Tracking、Returns、Shipping 等）能独立迭代 Prompt、Tools 和业务逻辑，同时共享同一套基础设施，使平台可无限扩展且易于调试。
@@ -93,4 +105,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-27 after quick-260327-fir (BaseAgent class + FeedCopilotAgent refactor)*
+*Last updated: 2026-03-27 — Milestone v1.1 started (Returns Sub Agent Chat)*
