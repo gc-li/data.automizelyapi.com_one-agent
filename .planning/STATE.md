@@ -1,15 +1,15 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.1
-milestone_name: Chat Sub Agent
-status: Roadmap ready
-stopped_at: —
-last_updated: "2026-03-27T00:00:00Z"
+milestone_name: chat-sub-agent
+status: Phase 08 In Progress
+stopped_at: Completed 08-01-PLAN.md
+last_updated: "2026-03-27T07:30:00Z"
 progress:
-  total_phases: 2
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_phases: 8
+  completed_phases: 7
+  total_plans: 25
+  completed_plans: 22
 ---
 
 # Project State: One Agent
@@ -19,18 +19,19 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** 各业务域 Sub Agent 能独立迭代，同时共享同一套基础设施，使平台可无限扩展且易于调试。
-**Current focus:** Phase 08 — apps-chat
+**Current focus:** Phase 06 — apps-feed-copilot
 
 ## Current Status
 
-**Phase:** Not started (roadmap ready, awaiting plan-phase)
-**Plan:** —
-**Status:** Roadmap ready
-**Last activity:** 2026-03-27 — Milestone v1.1 roadmap created (Phase 8-9)
+**Phase:** 8 (In Progress)
+**Last Action:** 08-01-PLAN.md complete — apps/chat package created with ChatAgent inheriting BaseAgent, router aggregation
+**Next Action:** Execute 08-02-PLAN.md (Gateway registration for chat Sub Agent)
+**Last session:** 2026-03-27T07:30:00Z
+**Stopped at:** Completed 08-01-PLAN.md
 
 ## Active Phase
 
-None — ready to plan Phase 8.
+Phase 08-apps-chat-chat-sub-agent — In Progress (1/2 plans complete).
 
 ## Phase History
 
@@ -57,6 +58,7 @@ None — ready to plan Phase 8.
 | 07-ci Plan 01 | Complete | 2026-03-26 |
 | 07-ci Plan 02 | Complete | 2026-03-26 |
 | 07-ci Plan 03 | Complete | 2026-03-26 |
+| 08-apps-chat-chat-sub-agent Plan 01 | Complete | 2026-03-27 |
 
 ## Context for Next Session
 
@@ -66,8 +68,6 @@ None — ready to plan Phase 8.
 - 7 个阶段按依赖顺序执行：Scaffolding → core → agent-framework → tools-common → gateway → feed-copilot → tests
 - Phase 1-2 可直接开始，无外部依赖
 - Feed Copilot API 路径必须向后兼容：`/feed-copilot/admin/v1/*`
-- v1.1 新增 Phase 8（Chat Sub Agent 实现）和 Phase 9（Chat Sub Agent 单元测试）
-- Chat Sub Agent 模式与 Feed Copilot 完全一致：继承 BaseAgent，覆写 get_instruction()，在 Gateway 注册路由
 
 ### Quick Tasks Completed
 
@@ -134,3 +134,7 @@ None — ready to plan Phase 8.
 | 2026-03-26 | test_gateway.py mocks feed_copilot.routers to prevent module-level load_prompt() calls | product_listing_recommend_tools.py calls load_prompt() at module level; raises NotImplementedError in local env |
 | 2026-03-27 | BaseAgent uses class-level attribute defaults; FeedCopilotAgent.tools as @property for instance-created search tool | tools cannot be a class-level list since _search_help_articles is created in __init__ |
 | 2026-03-27 | dynamic_instructions kept in FeedCopilotAgent (not get_instruction) — BaseAgent default is identity on get_instruction() | Subclasses enrich with context injection; get_instruction() returns static base instruction only |
+| 2026-03-27 | chat added to root pyproject.toml workspace packages | Poetry workspace needs explicit packages[] entry for chat to be importable |
+| 2026-03-27 | ChatAgent.tools as class-level list (not @property) | No instance-created tools — display_followup_questions is a module-level function, unlike feed_copilot's search_knowledge_base |
+| 2026-03-27 | No dynamic_instructions override in ChatAgent | Static instruction sufficient for generic chat agent; no user resource context injection needed |
+| 2026-03-27 | No RAG/Dify config in apps/chat Phase 01 | Generic chat agent identity only; RAG deferred to future plans |

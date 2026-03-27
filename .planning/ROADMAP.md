@@ -2,7 +2,7 @@
 
 ## Overview
 
-将 Feed Copilot 单体应用重构为 Python Monorepo Multi-Agent 架构。按依赖顺序分 7 个阶段：先建脚手架，再逐层提取 packages（core → agent-framework → tools-common），然后组装 apps（gateway → feed-copilot），最后集成测试。v1.1 新增 Chat Sub Agent（Phase 8-9）。
+将 Feed Copilot 单体应用重构为 Python Monorepo Multi-Agent 架构。按依赖顺序分 7 个阶段：先建脚手架，再逐层提取 packages（core → agent-framework → tools-common），然后组装 apps（gateway → feed-copilot），最后集成测试。
 
 ## Phases
 
@@ -13,8 +13,6 @@
 - [x] **Phase 5: apps/gateway 公共 HTTP 入口** - 创建薄层 Gateway（main.py、initialize.py、中间件、gunicorn 配置） (completed 2026-03-26)
 - [x] **Phase 6: apps/feed-copilot Feed Copilot Sub Agent** - 使用 packages 能力组装 Chat Sub Agent（chat/session/feedback），在 Gateway 注册路由 (completed 2026-03-26)
 - [ ] **Phase 7: 集成测试与 CI** - 建立测试框架、单元测试、集成测试、GitHub Actions CI
-- [ ] **Phase 8: apps/chat Chat Sub Agent 实现** - 新增通用 Chat Sub Agent：目录结构、ChatAgent 继承 BaseAgent、Gateway 路由注册、SSE 流式响应可用
-- [ ] **Phase 9: Chat Sub Agent 单元测试** - 覆盖 ChatAgent 组装逻辑与路由注册的单元测试
 
 ## Phase Details
 
@@ -140,7 +138,7 @@ Plans:
   5. apps/chat/ 无对其他 apps/ 子模块的导入（架构约束验证）
 **Plans**: 2 plans
 Plans:
-- [ ] 08-01-PLAN.md — Chat Sub Agent package: ChatAgent class, configs, router aggregation
+- [x] 08-01-PLAN.md — Chat Sub Agent package: ChatAgent class, configs, router aggregation
 - [ ] 08-02-PLAN.md — Gateway registration, workspace config, architecture validation
 
 ### Phase 9: Chat Sub Agent 单元测试
@@ -164,5 +162,5 @@ Plans:
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 2/2 | Complete   | 2026-03-26 |
 | 7. 集成测试与 CI | 2/3 | In Progress|  |
-| 8. apps/chat Chat Sub Agent 实现 | 0/2 | Planned | - |
+| 8. apps/chat Chat Sub Agent 实现 | 1/2 | In Progress | - |
 | 9. Chat Sub Agent 单元测试 | 0/TBD | Not started | - |

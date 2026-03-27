@@ -7,9 +7,9 @@
 
 ### Chat Sub Agent (apps/chat/)
 
-- [ ] **CHAT-01**: apps/chat/ 目录结构完整（pyproject.toml、\_\_init\_\_.py、agent.py、configs/、tools/、routers/）
-- [ ] **CHAT-02**: ChatAgent 继承 BaseAgent，覆写 `get_instruction()` 提供通用对话指令
-- [ ] **CHAT-03**: ChatAgent `tools` 属性包含通用工具（display_followup_questions）
+- [x] **CHAT-01**: apps/chat/ 目录结构完整（pyproject.toml、\_\_init\_\_.py、agent.py、configs/、tools/、routers/）
+- [x] **CHAT-02**: ChatAgent 继承 BaseAgent，覆写 `get_instruction()` 提供通用对话指令
+- [x] **CHAT-03**: ChatAgent `tools` 属性包含通用工具（display_followup_questions）
 - [ ] **CHAT-04**: Gateway 注册 `/chat/admin/v1/` 路由（chat、sessions、feedback）
 - [ ] **CHAT-05**: `POST /chat/admin/v1/chat` 返回 AG-UI SSE 流式响应
 - [ ] **CHAT-06**: 单元测试覆盖 ChatAgent 组装与路由注册逻辑
@@ -143,17 +143,12 @@
 | GW-01 ~ GW-05 | Phase 5 | Pending |
 | FC-01 ~ FC-16 | Phase 6 | Pending |
 | TEST-01 ~ TEST-06 | Phase 7 | Pending |
-| CHAT-01 ~ CHAT-05 | Phase 8 | Pending |
-| CHAT-06 | Phase 9 | Pending |
 
 **Coverage:**
 - v1 requirements: 59 total
 - Mapped to phases: 59
 - Unmapped: 0 ✓
-- v1.1 requirements: 6 total (CHAT-01 ~ CHAT-06)
-- Mapped to phases: 6
-- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-26*
-*Last updated: 2026-03-27 — v1.1 traceability added (Phase 8-9)*
+*Last updated: 2026-03-26 after initial definition*
