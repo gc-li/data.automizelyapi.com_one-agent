@@ -111,6 +111,38 @@
 - **ADV-02**: A2UI 协议支持（前端自定义组件渲染）
 - **ADV-03**: PGVector 直连（Memory / Hybrid Search）
 
+## v1.1 Requirements
+
+**Milestone:** v1.1 — Returns Sub Agent Chat
+**Goal:** 在 apps/ 中实现 sub-agent-3（Returns Agent），继承 BaseAgent，提供 Chat SSE 流式接口，并在 Gateway 注册路由
+
+### Sub Agent 结构
+
+- [ ] **RET-01**: User can install sub-agent-3 as a Poetry workspace member — apps/sub-agent-3/ 目录含 pyproject.toml，声明 agent-framework、tools-common、core 依赖，`poetry install` 成功解析
+
+### Agent 实现
+
+- [ ] **RET-02**: User can invoke ReturnsAgent — 继承 BaseAgent，覆写 get_instruction() 返回 Returns 业务 prompt，build() 返回有效 LlmAgent
+- [ ] **RET-03**: Returns prompt 文件存在于 conf/prompts/ 目录（YAML 格式，支持 Langfuse fallback）
+
+### Chat 接口
+
+- [ ] **RET-04**: User can send chat messages via POST /returns/admin/v1/chat — 携带合法 Headers 返回 AG-UI SSE 流式响应
+- [ ] **RET-05**: Gateway 启动时 /returns/admin/v1/chat 可访问 — apps/gateway/main.py 注册 returns 路由
+
+### 测试
+
+- [ ] **RET-06**: ReturnsAgent 单元测试通过 — 继承 BaseAgent 验证、build() 返回有效 LlmAgent
+- [ ] **RET-07**: POST /returns/admin/v1/chat 集成测试通过 — Header 校验、异常处理、SSE 响应格式验证
+
+## Future Requirements (v1.2+)
+
+### Returns Sub Agent 扩展
+
+- **RET-FUT-01**: Session 管理接口（GET/DELETE /returns/admin/v1/sessions）
+- **RET-FUT-02**: Feedback 接口（POST /returns/admin/v1/feedback）
+- **RET-FUT-03**: Returns 业务专属工具（退货状态查询、退款处理等）
+
 ## Out of Scope
 
 | Feature | Reason |
@@ -140,4 +172,4 @@
 
 ---
 *Requirements defined: 2026-03-26*
-*Last updated: 2026-03-26 after initial definition*
+*Last updated: 2026-03-27 — v1.1 requirements added (Returns Sub Agent Chat)*
