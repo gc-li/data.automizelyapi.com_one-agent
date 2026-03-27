@@ -1,5 +1,15 @@
 # One Agent
 
+## Current Milestone: v1.1 Chat Sub Agent
+
+**Goal:** 在 apps/ 新增通用 Chat Sub Agent，继承 BaseAgent，实现对话能力，在 Gateway 注册路由
+
+**Target features:**
+- apps/chat/ 目录结构与 pyproject.toml
+- ChatAgent 继承 BaseAgent，实现 get_instruction() + tools
+- Gateway 路由注册（/chat/admin/v1/*）
+- 单元测试覆盖
+
 ## What This Is
 
 One Agent 是一个面向商家（To B）的统一智能操作助手，Python 后端 Monorepo。基于 Multi-Agent 架构（Google ADK），通过 AG-UI 协议（SSE 流式）与 CopilotKit 前端通信，覆盖 Tracking、Returns、Shipping 等售后产品线的自然语言交互场景。本项目从单体 Feed Copilot 架构重构而来，将基础设施下沉到 `packages/`，业务逻辑上浮到 `apps/`，实现各 Sub Agent 独立迭代。
@@ -93,4 +103,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-27 after quick-260327-fir (BaseAgent class + FeedCopilotAgent refactor)*
+*Last updated: 2026-03-27 — Milestone v1.1 started (Chat Sub Agent)*
