@@ -141,7 +141,9 @@ Plans:
   3. `ReturnsAgent().build()` 返回有效 LlmAgent（不抛出异常）
   4. `conf/prompts/` 下存在 Returns Agent 的 prompt 文件（YAML 格式），Langfuse 不可用时可回退读取
   5. apps/sub-agent-3/ 无对其他 apps/ 子模块的导入（架构约束验证）
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+- [ ] 08-01-PLAN.md — Workspace scaffold, ReturnsAgent implementation, prompt file
 
 ### Phase 9: Returns Chat 接口与 Gateway 注册
 **Goal**: 用户可以通过 POST /returns/admin/v1/chat 发送消息并收到 AG-UI SSE 流式响应 — returns 路由在 Gateway 启动时可访问
@@ -176,6 +178,6 @@ Plans:
 | 5. apps/gateway 公共 HTTP 入口 | 2/2 | Complete   | 2026-03-26 |
 | 6. apps/feed-copilot Feed Copilot Sub Agent | 2/2 | Complete   | 2026-03-26 |
 | 7. 集成测试与 CI | 2/3 | In Progress|  |
-| 8. apps/sub-agent-3 Returns Agent 结构与实现 | 0/? | Not started | - |
+| 8. apps/sub-agent-3 Returns Agent 结构与实现 | 0/1 | Not started | - |
 | 9. Returns Chat 接口与 Gateway 注册 | 0/? | Not started | - |
 | 10. Returns Agent 测试 | 0/? | Not started | - |
