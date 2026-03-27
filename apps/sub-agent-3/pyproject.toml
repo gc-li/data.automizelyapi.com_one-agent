@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "one-agent-returns-agent"
+version = "0.1.0"
+description = "One Agent Returns Agent - Returns sub agent"
+authors = ["Team Oolong <team-oolong@aftership.com>"]
+packages = [{ include = "returns_agent", from = ".." }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+one-agent-framework = { path = "../../packages/agent_framework", develop = true }
+one-agent-tools-common = { path = "../../packages/tools_common", develop = true }
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
